@@ -33,6 +33,7 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     #hanno-routes .land { fill:var(--muted); stroke:var(--border); stroke-width:.8; }
     #hanno-routes .graticule { fill:none; stroke:var(--border); stroke-width:.5; opacity:.6; }
     #hanno-routes .route { fill:none; stroke-width:2.6; stroke-dasharray:7 4; stroke-linejoin:round; stroke-linecap:round; }
+    #hanno-routes .route.exploration { stroke-dasharray:2 5; }
     #hanno-routes .optional { stroke-width:2; stroke-dasharray:2 5; opacity:.6; }
     #hanno-routes .leader { fill:none; stroke:var(--muted-foreground); stroke-width:.7; opacity:.65; pointer-events:none; }
     #hanno-routes .place-label { fill:var(--foreground); paint-order:stroke; stroke:var(--background); stroke-width:3; stroke-linejoin:round; pointer-events:none; }
@@ -70,9 +71,10 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     </label>
   </div>
   <div id="hanno-caption" class="text-small"></div>
+  <div class="text-small"><strong>케르네 귀환과 재출발</strong> (제9–12절). 케르네에서 크레테스강과 호수를 탐사한 뒤, 둘째 강에서 케르네로 돌아왔습니다. 귀환 경로와 일수는 미상입니다. 남쪽으로 열이틀 항해한 여정은 케르네에서 다시 시작합니다.</div>
   <div class="map-stage"><svg class="map" role="img" aria-labelledby="hanno-title hanno-description"><title id="hanno-title">학설별 한노 항해로 지도</title><desc id="hanno-description">현대 지형 위의 추정 항로와 고대 지명 비정 후보. 모든 항로선은 추정이다.</desc></svg></div>
   <div id="hanno-legend" class="legend text-small"></div>
-  <div class="text-small text-muted">점선: 후보지를 잇는 추정 항로 · 옅은 점선: 추가 항해 가능성 · §: 본문 절 번호 · 좌표: 현대 지점의 대략적 위치</div>
+  <div class="text-small text-muted">점선은 후보지를 잇는 추정 항로입니다. 카나리아제도설과 시에라리온설의 짧은 점선은 강 탐사 구간, 모로코 한정설의 옅은 점선은 추가 항해 가능 구간입니다. §는 본문 절 번호입니다.</div>
   <div id="hanno-detail" class="detail" aria-live="polite"></div>
   <details>
     <summary>전체 지명과 연구 출처</summary>
@@ -115,11 +117,11 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
       draa:P('draa',-10.67,28.71,'릭소스강','드라강 하구','6','schoff','장거리 복원에서의 비정. Euzennat 지도에서는 추가 항해 가능 범위입니다.'),
       sebou:P('sebou',-6.68,34.27,'크레테스강','세부강 하구','9','med','케르네=모가도르에서 북쪽으로 되돌아가 강을 탐사하는 복원입니다.'),
       beht:P('beht',-5.94,34.17,'이름 없는 둘째 강','베트강·세부강 수계','10','med','합류부 일대의 대략적 위치. 내륙 탐사 구간은 선으로 정밀 복원하지 않았습니다.',false),
-      ghir:P('ghir',-9.88,30.63,'숲이 우거진 산들','기르곶·하이아틀라스 끝','12','med'),
-      agadir:P('agadir',-9.62,30.42,'큰 바다의 만','아가디르만','13','med','북부 복원에서의 비정.',false),
-      khnifiss:P('khnifiss',-12.24,28.08,'서쪽의 뿔·섬과 석호','마르 페케냐·크니피스 일대','14','med','아가디르만에서 주비곶으로 이어지는 넓은 구간 중 섬·석호 후보.'),
+      ghir:P('ghir',-9.88,30.63,'숲이 우거진 산들','기르곶·하이아틀라스 끝','12','med','케르네에서 재출발한 뒤 열이틀째 정박한 곳의 후보입니다.'),
+      agadir:P('agadir',-9.62,30.42,'넓게 벌어진 바다','아가디르만','13','med','북부 복원에서의 비정.',false),
+      khnifiss:P('khnifiss',-12.24,28.08,'서쪽의 뿔·섬과 호수','마르 페케냐·크니피스 일대','14','med','아가디르만에서 주비곶으로 이어지는 넓은 구간 중 섬·석호 후보. 본문은 큰 섬 안의 호수와 그 호수 안의 또 다른 섬을 묘사합니다.'),
       juby:P('juby',-12.94,27.94,'서쪽의 뿔 방면','주비곶','14–16','med','곶 자체에 도착하기 전에 카나리아로 이탈했을 가능성으로 해석합니다.',false),
-      teide:P('teide',-16.642,28.272,'신들의 수레','테이데산·테네리페','16','med','산의 좌표입니다. 항로선은 해상에 두었으며 정상에 상륙했다는 뜻이 아닙니다.'),
+      teide:P('teide',-16.642,28.272,'신들의 수레','테이데산·테네리페','16','med','일행이 해상에서 관찰한 산의 후보를 표시합니다.'),
       jandia:P('jandia',-14.5,28.04,'남쪽의 뿔','한디아곶·푸에르테벤투라','17','med'),
       janubio:P('janubio',-13.83,28.93,'마지막 섬·호수 후보','랑사로테·하누비오 일대','18','med'),
       agouz:P('agouz',-9.34,32.08,'카리콘 테이코스','아구즈·텐시프트강 하구','5a','schoff','옛 Müller 계열의 잠정 비정.',false),
@@ -130,12 +132,12 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
       herne:P('herne',-15.78,23.89,'케르네','헤르네섬·다클라만','8','schoff','정확한 섬·옛 해안선 대응은 논쟁 중입니다.'),
       stjean:P('stjean',-16.25,19.42,'크레테스강','생장 하구로 비정한 해역','9','schoff','현대 모리타니 연안의 옛 지명 St. Jean. 약 북위 19°25′라는 옛 연구의 범위를 표시합니다.'),
       senegal:P('senegal',-16.49,16.03,'이름 없는 큰 강','세네갈강 하구','10','schoff','다른 복원에서는 이 강이 크레테스강입니다. 현대 하구 지형은 변했습니다.'),
-      capvert:P('capvert',-17.52,14.74,'숲이 우거진 산들','카프베르반도·다카르','12','schoff','카보베르데 군도와 구별되는 대륙의 반도입니다.'),
-      gambia:P('gambia',-16.58,13.45,'거대한 바다의 만','감비아강 하구','13','schoff'),
+      capvert:P('capvert',-17.52,14.74,'숲이 우거진 산들','카프베르반도·다카르','12','schoff','케르네에서 재출발한 뒤 열이틀째 정박한 곳의 후보입니다. 카보베르데 군도와 구별되는 대륙의 반도입니다.'),
+      gambia:P('gambia',-16.58,13.45,'넓게 벌어진 바다','감비아강 하구','13','schoff'),
       bijagos:P('bijagos',-16.03,11.25,'서쪽의 뿔','비자고스제도 해역','14','schoff'),
-      kakoulima:P('kakoulima',-13.42,9.77,'신들의 수레','카쿨리마산·기니','16','schoff'),
+      kakoulima:P('kakoulima',-13.42,9.77,'신들의 수레','카쿨리마산·기니','16','schoff','일행이 해상에서 관찰한 산의 후보를 표시합니다.'),
       sherbro:P('sherbro',-12.7,7.55,'남쪽의 뿔·마지막 섬 일대','셰르브로만·섬','17–18','schoff','§18의 안쪽 작은 섬까지 이 점 하나로 확정한 것은 아닙니다.'),
-      cameroon:P('cameroon',9.17,4.22,'신들의 수레','카메룬산','16','cam','카메룬 도달설의 핵심 비정. 앞선 지명들의 대응은 연구자마다 다릅니다.'),
+      cameroon:P('cameroon',9.17,4.22,'신들의 수레','카메룬산','16','cam','일행이 해상에서 관찰한 산의 후보를 표시합니다. 앞선 지명들의 대응은 연구자마다 다릅니다.'),
       biafra:P('biafra',8.6,4.0,'남쪽의 뿔 후보','비아프라만','17','cam','장거리설의 여러 후보 중 하나이며 만의 대표 위치만 표시합니다.',false),
       bioko:P('bioko',8.72,3.5,'마지막 섬 후보','비오코섬','18','cam','카메룬 도달설과 결합하는 대표 후보. 합의된 최종 도착지가 아닙니다.'),
       saintlouis:P('saintlouis',-16.49,16.03,'케르네','생루이·세네갈강 하구','8','carpenter','Carpenter가 제안하고 Koneiczny가 지지한 비정. 이 견해만으로 전체 항로를 임의로 연결하지 않았습니다.')
@@ -149,8 +151,12 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     const toCameroon=[[-12.7,7.55],[-12.2,6.8],[-11.3,6.1],[-10.2,5.3],[-9.5,4.2],[-8.0,4.0],[-6.3,4.4],[-4.2,4.95],[-2.8,4.45],[-1.5,4.65],[0.0,5.25],[2.5,5.85],[3.8,5.65],[5.1,4.2],[6.3,3.7],[7.7,3.5],[8.5,3.75],[8.9,3.95],[9.05,3.7],[8.95,3.4]];
     const schemes={
       euz:{title:'모로코 한정설',sub:'Euzennat 1994 · 케르네=모가도르 / 수스·드라 방면은 가능성만 표시',color:1,keys:['carthage','pillars','loukkos','mogador','sous','draa'],paths:[{coords:common.concat(morocco.slice(1))},{coords:toDraa,optional:true}],bounds:[[-14,27],[13,40]],src:['euz'],focus:['mogador','sous','draa']},
-      med:{title:'카나리아제도설',sub:'Mederos Martín 2015 · 모가도르→세부강 재탐사→모로코 남부→테네리페→랑사로테',color:2,keys:['carthage','pillars','tangier','spartel','oum','mogador','sebou','beht','ghir','agadir','khnifiss','juby','teide','jandia','janubio'],paths:[{coords:common.concat(morocco.slice(1),[[-10.05,31.2],[-10.05,30.8],[-9.97,30.5],[-10.45,30.0],[-11.0,29.5],[-11.85,28.8],[-12.7,28.4],[-13.3,28.1],[-14.65,27.6],[-15.7,27.55],[-16.7,27.75],[-16.85,28.05],[-16.0,27.75],[-15.3,27.7],[-14.65,27.9],[-13.65,28.35],[-13.65,28.75],[-13.85,28.85]])},{coords:[[-9.95,31.6],[-9.8,32.5],[-8.5,33.5],[-7.7,33.9],[-6.85,34.28]],branch:true}],bounds:[[-19,26],[13,40]],src:['med'],focus:['mogador','sebou','khnifiss','teide','jandia','janubio']},
-      schoff:{title:'시에라리온설',sub:'Müller–Schoff 1913 · 크레테스=생장 / §10의 이름 없는 강=세네갈',color:3,keys:['carthage','pillars','mehdi','cantin','agouz','gytta','akra','melitta','arambys','draa','herne','stjean','senegal','capvert','gambia','bijagos','kakoulima','sherbro'],paths:[{coords:common.concat(morocco.slice(1),toDraa.slice(1),toHerne.slice(1),toSenegal.slice(1),toSierra.slice(1))}],bounds:[[-23,5],[13,40]],src:['schoff'],focus:['herne','stjean','bijagos','kakoulima','sherbro']},
+      med:{title:'카나리아제도설',sub:'Mederos Martín 2015 · 모가도르에서 세부강 수계 탐사, 모가도르 귀환 뒤 카나리아제도 방면으로 항해',color:2,keys:['carthage','pillars','tangier','spartel','oum','mogador','sebou','beht','ghir','agadir','khnifiss','juby','teide','jandia','janubio'],paths:[{coords:common.concat(morocco.slice(1),[[-10.05,31.2],[-10.05,30.8],[-9.97,30.5],[-10.45,30.0],[-11.0,29.5],[-11.85,28.8],[-12.7,28.4],[-13.3,28.1],[-14.65,27.6],[-15.7,27.55],[-16.7,27.75],[-16.85,28.05],[-16.0,27.75],[-15.3,27.7],[-14.65,27.9],[-13.65,28.35],[-13.65,28.75],[-13.85,28.85]])},{coords:[[-9.95,31.6],[-9.8,32.5],[-8.5,33.5],[-7.7,33.9],[-6.85,34.28]],exploration:true}],bounds:[[-19,26],[13,40]],src:['med'],focus:['mogador','sebou','khnifiss','teide','jandia','janubio']},
+      schoff:{title:'시에라리온설',sub:'Müller–Schoff 1913 · 헤르네에서 생장과 세네갈강 탐사, 헤르네 귀환 뒤 남쪽으로 다시 항해',color:3,keys:['carthage','pillars','mehdi','cantin','agouz','gytta','akra','melitta','arambys','draa','herne','stjean','senegal','capvert','gambia','bijagos','kakoulima','sherbro'],paths:[
+        {coords:common.concat(morocco.slice(1),toDraa.slice(1),toHerne.slice(1))},
+        {coords:toSenegal,exploration:true},
+        {coords:toSierra.slice(1)}
+      ],bounds:[[-23,5],[13,40]],src:['schoff'],focus:['herne','stjean','bijagos','kakoulima','sherbro']},
       cam:{title:'카메룬 도달설',sub:'장거리설의 대표 조합 · 카메룬산·비아프라만·비오코 / 중간 지명은 미배정',color:4,keys:['carthage','pillars','cameroon','biafra','bioko'],paths:[{coords:common.concat(morocco.slice(1),toDraa.slice(1),toHerne.slice(1),toSenegal.slice(1),toSierra.slice(1),toCameroon.slice(1))}],bounds:[[-23,0],[14,40]],src:['cam'],focus:['cameroon','bioko']},
       cerne:{title:'케르네 세 후보',sub:'모가도르 · 다클라만의 헤르네 · 세네갈강 하구의 생루이 / 후보 비교만 표시',color:5,keys:['mogador','herne','saintlouis'],paths:[],bounds:[[-20,14],[-3,35]],src:['euz','schoff','carpenter'],focus:['mogador','herne','saintlouis']}
     };
@@ -169,7 +175,11 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     const ref=p=>p.section==='미배정'?'':`§${p.section} `;
     function details(id){
       activePoint=id;const p=effective(id);const s=sources[p.source];
-      root.querySelector('#hanno-detail').innerHTML=`<span>${esc(ref(p))}${esc(p.ancient)} → ${esc(p.modern)}</span> <span class="text-small coordinate">(${Math.abs(p.coord[1]).toFixed(2)}°N, ${Math.abs(p.coord[0]).toFixed(2)}°${p.coord[0]<0?'W':'E'})</span><div class="text-small text-muted">${esc(p.extra)} <a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></div>`;
+      const detail=root.querySelector('#hanno-detail');
+      detail.innerHTML=`<span>${esc(ref(p))}${esc(p.ancient)} → ${esc(p.modern)}</span> <span class="text-small coordinate">(${Math.abs(p.coord[1]).toFixed(2)}°N, ${Math.abs(p.coord[0]).toFixed(2)}°${p.coord[0]<0?'W':'E'})</span><div class="text-small text-muted">${esc(p.extra)} <a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></div>`;
+      if(p.section==='8'){
+        detail.insertAdjacentHTML('beforeend','<div class="text-small text-muted">제8절은 케르네를 만 깊숙한 곳의 작은 섬으로 묘사합니다. 그리스어 전사본은 남쪽 이틀, 동쪽 하루, 섬 둘레 다섯 스타디온으로 되어 있습니다. 쇼프의 영역본에서는 남쪽 항해가 열이틀, 둘레가 열다섯 스타디온입니다. 카르타고와의 위치 관계는 항해 여정을 근거로 한 추정입니다. <a href="../../history/hanno-voyage/#section-8" target="_top">제8절 번역</a></div>');
+      }
     }
     function persist(){
       try{const url=new URL(location.href);url.searchParams.set('theory',selected);url.searchParams.set('view',view);history.replaceState(null,'',url);}catch(e){}
@@ -193,11 +203,14 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
       geo.features.forEach(f=>g.append(node('path',{d:path(f),class:'land'})));
       countryLabels.forEach(([name,lon,lat])=>{const q=proj([lon,lat]);if(visible(q,width,height))g.append(node('text',{x:q[0],y:q[1],class:'country-label text-small','text-anchor':'middle'},name));});
       const keys=selected==='all'?['euz','med','schoff','cam']:selected==='cerne'?[]:[selected];
-      keys.forEach(k=>schemes[k].paths.forEach((r,ri)=>{
-        const line=node('path',{d:path({type:'LineString',coordinates:r.coords}),class:`route${r.optional?' optional':''}`,stroke:color(schemes[k].color),opacity:selected==='all'?.8:1});
-        if(r.branch)line.setAttribute('stroke-dasharray','3 4');g.append(line);
+      const explorationLines=[];
+      keys.forEach(k=>schemes[k].paths.forEach(r=>{
+        const line=node('path',{d:path({type:'LineString',coordinates:r.coords}),class:`route${r.optional?' optional':''}${r.exploration?' exploration':''}`,stroke:color(schemes[k].color),opacity:selected==='all'?.8:1});
+        if(r.exploration){explorationLines.push(line);return;}
+        g.append(line);
         for(let j=5;j<r.coords.length;j+=12){const a=proj(r.coords[j-1]),b=proj(r.coords[j]);if(!visible(b,width,height))continue;const an=Math.atan2(b[1]-a[1],b[0]-a[0]);const x=b[0],y=b[1];const pts=[[0,0],[-8,-3.5],[-8,3.5]].map(([dx,dy])=>`${x+dx*Math.cos(an)-dy*Math.sin(an)},${y+dx*Math.sin(an)+dy*Math.cos(an)}`).join(' ');g.append(node('polygon',{points:pts,fill:color(schemes[k].color)}));}
       }));
+      g.append(...explorationLines);
       let ids=[];
       if(selected==='all')ids=['carthage','pillars','mogador','herne','saintlouis','teide','kakoulima','sherbro','cameroon','bioko'];
       else ids=schemes[selected].keys;
