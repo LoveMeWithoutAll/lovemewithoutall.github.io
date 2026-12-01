@@ -237,7 +237,7 @@ ChatGPT를 사용해서 번역했다. 한노 항해기의 신비함과 유명세
 </tr>
 </tbody></table></div>
 
-케르네만 따로 비교하는 화면도 넣었다. 모가도르·헤르네 외에 카펜터가 제안하고 코네츠니가 지지한 <strong>세네갈강 하구의 생루이 일대</strong>를 표시했다. 이 비정 하나만으로 그 연구자의 나머지 항로를 임의로 그리지는 않았다.<sup><a href="#ref-koneiczny" id="note-koneiczny">5</a></sup>
+‘⑤ 케르네 · 세 후보 비교’에서는 카르타고와 헤라클레스의 기둥을 기준점으로 삼아 세 후보의 거리를 비교할 수 있다. 모가도르·헤르네 외에 카펜터가 제안하고 코네츠니가 지지한 <strong>세네갈강 하구의 생루이 일대</strong>도 표시했다. 대서양 구간에서 하루 몇 시간씩 배가 움직였다고 가정하느냐에 따라 필요한 평균 속도가 달라진다.<sup><a href="#ref-koneiczny" id="note-koneiczny">5</a></sup>
 
 앞의 두 설은 각각 Euzennat와 Mederos의 연구를 따르고, 시에라리온설은 쇼프의 지리 해설을 기준으로 삼았다. 카메룬·비오코 등의 후보 비교는 Mederos가 정리한 학설을 참고했다.<sup><a href="#ref-euzennat" id="note-euzennat">3</a></sup><sup><a href="#ref-mederos" id="note-mederos">4</a></sup><sup><a href="#ref-schoff" id="note-schoff">1</a></sup>
 
@@ -249,6 +249,41 @@ ChatGPT를 사용해서 번역했다. 한노 항해기의 신비함과 유명세
 강도 마찬가지다. 쇼프의 복원은 제9절의 크레테스를 모리타니 연안의 옛 생장 해역으로, 제10절의 이름 없는 큰 강을 세네갈강으로 본다. 다른 연구에서는 세네갈강이 바로 크레테스다. Mederos는 크레테스를 훨씬 북쪽의 세부강으로 본다. ‘세네갈강설’이라는 말만으로는 본문의 어느 강을 뜻하는지 알 수 없다.
 
 산의 정체를 먼저 정해 놓는 것도 위험하다. 불의 급류를 용암으로 보면 높은 화산을 찾게 되고, 산불이나 풀 태우기로 읽으면 후보가 달라진다. 마지막의 ‘고릴라이’를 현대의 고릴라로 확정한 뒤 그 분포를 따라 항로를 정하는 것 역시 별도의 논증이 필요하다. 헤어는 이 짧은 문헌을 정밀한 서아프리카 역사 자료로 사용하는 데 특히 신중해야 한다고 지적했다.<sup><a href="#ref-hair" id="note-hair">6</a></sup>
+
+### 두 항해기가 말하는 케르네
+{: id="section-케르네-비교" }
+
+한노 제8절의 <span lang="grc">ἐῴκει γὰρ ὁ πλοῦς</span>는 ‘뱃길이 비슷했기 때문이다’라는 뜻이다. 카르타고에서 기둥까지와 기둥에서 케르네까지를 비교하지만, 어느 쪽의 거리나 일수도 여기서 수치로 제시하지 않는다. 섬이 카르타고와 ‘마주 놓여 있다’(<span lang="grc">κατ᾽ εὐθὺ</span>)는 말도 그 비교에서 끌어낸 추정이다.<sup><a href="#ref-schoff">1</a></sup>
+
+<a href="{% post_url 2026-11-29-pseudo-skylax-periplus %}#111-카르타고">위스퀼락스 제111절</a>에는 카르타고에서 기둥까지 좋은 항해 조건에서(<span lang="grc">τοῦ καλλίστου πλοῦ</span>) ‘이레와 일곱 밤’(<span lang="grc">ἡμερῶν ἑπτὰ καὶ νυκτῶν ἑπτά</span>)이 걸린다고 되어 있다. <a href="{% post_url 2026-11-29-pseudo-skylax-periplus %}#112-헤라클레스의-기둥-바깥과-케르네">제112절</a>에서는 기둥에서 헤르마이아곶까지 이틀, 솔로에이스곶까지 다시 사흘, 케르네까지 다시 이레로, 합계 ‘열이틀’(<span lang="grc">ἡμερῶν δώδεκα</span>)이다. 여기에는 밤을 따로 세는 표현이 없다. 마우로가 지적하듯 이 문헌은 낮과 밤, 긴 낮과 보통 낮을 구별해 적기도 한다. 예를 들어 이레 밤낮을 168시간, 열이틀을 하루 12시간씩 144시간으로 놓으면 차이는 24시간이다. 두 뱃길을 비슷하다고 여길 여지는 있지만, 제112절에서 실제로 하루 몇 시간씩 항해했는지는 알 수 없다.<sup><a href="#ref-skylax">8</a></sup><sup><a href="#ref-mauro" id="note-mauro">12</a></sup>
+
+뮐러판 <a href="{% post_url 2026-11-29-pseudo-skylax-periplus %}#69-유럽-전체의-연안-항해">제69절</a>은 유럽 연안의 항해일수를 합산할 때 밤을 같은 수의 낮으로 세고, 500스타디온을 하루 항해 거리로 친다. 제111절도 리비아 연안 전체의 항해일수를 합산할 때 같은 계산법을 언급한다. 이 규칙을 두 구간에 각각 빌려 쓰면 7,000 대 6,000스타디온, 곧 7 대 6이다. 1스타디온을 157.5m 또는 185m로 놓으면 카르타고에서 기둥까지 약 1,103~1,295km, 기둥에서 케르네까지 945~1,110km가 나온다. 합산에 쓴 규칙을 거꾸로 적용해 얻은 값이며, 스타디온의 길이도 두 가지로 가정했다. 같은 길이를 적용하면 한노가 적은 섬 둘레 다섯 스타디온은 약 0.8~0.9km다. 쇼프의 영어 번역에 나오는 열다섯 스타디온을 쓰면 약 2.4~2.8km가 되므로, 오늘날의 섬 크기와 맞추기 위해 그 수치를 골라 쓸 수는 없다.<sup><a href="#ref-schoff">1</a></sup><sup><a href="#ref-skylax">8</a></sup><sup><a href="#ref-mauro">12</a></sup> [157.5m 추정의 배경](https://msp.org/memocs/2013/1-1/memocs-v1-n1-p04-p.pdf#page=4)
+
+두 저자가 같은 케르네를 말했는지도 남는 문제다. 한노는 정착지를 세우고 더 남쪽으로 다시 출항했다. 위스퀼락스는 상인들이 드나드는 섬을 묘사하고 그 너머에는 얕은 물과 진흙, 해초 때문에 항해할 수 없다고 적었다. 메데로스가 주목한 두 문헌의 ‘열이틀’도 서로 다른 구간에 붙는다. 한노 제11절에서는 케르네에서 남쪽으로 가는 기간이고, 위스퀼락스 제112절에서는 기둥에서 케르네에 이르는 기간이다. 메데로스는 솔로에이스곶에서 케르네까지를 ‘이레 밤낮’이라고도 적었는데, 뮐러판 제112절에서 그 구간에 붙는 표현은 ‘이레’(<span lang="grc">ἡμερῶν ἑπτά</span>)다.<sup><a href="#ref-mederos">4</a></sup><sup><a href="#ref-skylax">8</a></sup>
+
+### 지도에서 거리를 재어 보니
+
+직선거리는 지도 위 두 표식 사이의 지구 표면 최단거리다. 항로선 길이는 지구를 반지름 6,371km인 구로 놓고, 기존 지도에서 바다 경유점을 잇는 각 구간의 거리를 합한 값이다. 대서양 쪽 선은 후보지 표식에서 직선으로 약 20km(모가도르), 45km(헤르네), 12km(생루이) 떨어진 해상 경유점에서 끝난다. 이 마지막 틈은 합계에 넣지 않았다. 평균 속도는 항로선 길이를 위스퀼락스의 일수와 가정한 하루 운항시간으로 나눠 구했다. 1노트는 시속 1.852km다.
+
+<div class="table-wrap"><table>
+<thead>
+<tr><th scope="col">구간</th><th scope="col">직선거리</th><th scope="col">항로선 길이</th><th scope="col">하루 12시간 운항</th><th scope="col">하루 24시간 운항</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">카르타고 → 기둥 (7일 밤낮)</th><td>1,427km</td><td>1,524km</td><td>—</td><td>4.9노트</td></tr>
+<tr><th scope="row">기둥 → 모가도르 앞바다 (12일)</th><td>629km</td><td>678km</td><td>2.5노트</td><td>1.3노트</td></tr>
+<tr><th scope="row">기둥 → 헤르네 앞바다 (12일)</th><td>1,660km</td><td>1,829km</td><td>6.9노트</td><td>3.4노트</td></tr>
+<tr><th scope="row">기둥 → 생루이 앞바다 (12일)</th><td>2,464km</td><td>2,721km</td><td>10.2노트</td><td>5.1노트</td></tr>
+</tbody>
+</table></div>
+
+한노가 말한 뱃길의 유사성을 거리로 읽으면 헤르네가 가장 가깝다. 헤르네 앞바다까지 그린 선은 카르타고에서 기둥까지 그린 선보다 약 20% 길다. 반면 위스퀼락스의 열이틀을 500스타디온씩으로 환산한 945~1,110km에는 세 후보 중 모가도르가 가장 가깝지만, 지도에서 잰 거리는 그 범위보다 짧다. 생루이는 하루 12시간 운항을 가정하면 평균 10.2노트, 하루 24시간을 가정하면 5.1노트가 필요하다. 바람과 해류, 정박, 선박의 차이를 계산에 넣으면 결과가 달라질 수 있다.
+
+**모가도르**는 에사우이라만의 섬이다. 세 후보 가운데 페니키아 교역 활동을 발굴로 뒷받침할 수 있는 곳이다. 다만 레만 등이 정리한 지질 조사에 따르면 기원전 700년 무렵에는 모래가 쌓여 생긴 육계사주가 섬과 본토를 이었다. 파도를 피할 수 있는 수역이 있었을 가능성이 있지만, 한노가 항해했다고 보는 시기에도 그 연결부가 남아 있었는지는 따로 살펴야 한다.<sup><a href="#ref-mogador">9</a></sup><sup><a href="#ref-lehmann">10</a></sup>
+
+**헤르네**는 반도가 외해를 가리는 다클라만 안에 있다. 만 안쪽의 작은 섬이라는 한노의 묘사와 비교하기 좋은 지형이다. 오늘날 만에는 얕은 물과 진흙 갯벌이 있고 헤르네 부근에는 거머리말이 자란다. 다만 위스퀼락스가 이런 항해 장애물을 언급한 곳은 케르네 ‘너머’다. 외젠나가 정리한 1970년대 현지 조사에서 헤르네섬의 고대 지중해계 유적은 확인되지 않았다. 그가 인용한 근세 지도에는 ‘왜가리섬’이라는 뜻의 프랑스어 이름이 먼저 나타나므로, 헤르네와 케르네의 소리만으로 고대 지명이 이어졌다고 보기 어렵다.<sup><a href="#ref-skylax">8</a></sup><sup><a href="#ref-rufino" id="note-rufino">13</a></sup> [Euzennat (1994), 567쪽](https://www.persee.fr/doc/crai_0065-0536_1994_num_138_2_15385?pageId=T1_567)
+
+**생루이 일대**는 세네갈강 하구에 있어 섬을 거점으로 본토와 교역하고 강을 탐사했다는 해석이 가능하다. 다만 근현대 자료에서도 랑그드바르바리 사주가 자라거나 뚫릴 때 강의 바다 출구가 옮겨 갔다. 지금의 섬과 수로를 고대 지도에 그대로 옮기기 어렵다. 이 글에서 확인한 자료에는 이곳을 페니키아·카르타고 교역 거점으로 확인해 주는 발굴 증거가 없다.<sup><a href="#ref-koneiczny">5</a></sup><sup><a href="#ref-sadio" id="note-sadio">14</a></sup>
 
 ## 삼만 명이 세운 도시들은 어디로 갔을까
 {: #section-삼만-명이-세운-도시들은-어디로-갔을까 }
@@ -281,12 +316,15 @@ ChatGPT를 사용해서 번역했다. 한노 항해기의 신비함과 유명세
 <li id="ref-schoff">Hanno / Wilfred H. Schoff (1913), <em>The Periplus of Hanno: A Voyage of Discovery Down the West African Coast</em>. <a href="https://en.wikisource.org/wiki/The_Periplus_of_Hanno/Greek_text">그리스어 전사본</a>, <a href="https://en.wikisource.org/wiki/The_Periplus_of_Hanno/Chapter_1">영어 번역</a>, <a href="https://en.wikisource.org/wiki/The_Periplus_of_Hanno/Chapter_2">지리 해설</a>. 번역문은 고대 그리스어 텍스트를 기준으로 새로 작성했으며, 현대 학술서의 번역·주석을 전재하지 않았다. <a href="#note-schoff" aria-label="본문으로 돌아가기">↩</a></li>
 <li id="ref-shipley">D. Graham J. Shipley (2024), “Hanno of Carthage,” <em>Geographers of the Ancient Greek World: Selected Texts in Translation</em>, pp. 149–156. <a href="https://doi.org/10.1017/9781009194211.009">출판사 초록</a>. 이 글에서는 공개 초록에서 확인되는 연구 쟁점만 참고했다. <a href="#note-shipley" aria-label="본문으로 돌아가기">↩</a></li>
 <li id="ref-euzennat">Maurice Euzennat (1994), “Le périple d’Hannon,” <em>Comptes rendus des séances de l’Académie des Inscriptions et Belles-Lettres</em> 138(2), pp. 559–580. <a href="https://www.persee.fr/doc/crai_0065-0536_1994_num_138_2_15385">공개 원문</a>, <a href="https://www.persee.fr/doc/crai_0065-0536_1994_num_138_2_15385?pageId=T1_578">특히 p. 578</a>. <a href="#note-euzennat" aria-label="본문으로 돌아가기">↩</a></li>
-<li id="ref-mederos">Alfredo Mederos Martín (2015), “La exploración del litoral atlántico norteafricano según el periplo de Hannón de Cartago,” <em>Gerión</em> 33, pp. 15–45. <a href="https://doi.org/10.5209/rev_GERI.2015.v33.50972">DOI</a>, <a href="https://www.researchgate.net/publication/287390841_La_exploracion_del_litoral_atlantico_norteafricano_segun_el_periplo_de_Hannon_de_Cartago">저자 공개본과 항로도</a>. 지도는 논문의 그림을 복제하지 않고 비정 내용을 현대 지형 위에 다시 표시했다. <a href="#note-mederos" aria-label="본문으로 돌아가기">↩</a></li>
-<li id="ref-koneiczny">Michael L. Koneiczny (2017), “Sailing Through Greek with Hanno of Carthage,” <em>New England Classical Journal</em> 44(4), pp. 247–267. <a href="https://www.academia.edu/44511921/Sailing_Through_Greek_with_Hanno_of_Carthage">저자 공개본</a>. 생루이 비정은 이 논문이 소개·지지하는 Rhys Carpenter (1966)의 해석이다. <a href="#note-koneiczny" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-mederos">Alfredo Mederos Martín (2015), “La exploración del litoral atlántico norteafricano según el periplo de Hannón de Cartago,” <em>Gerión</em> 33, pp. 15–45. <a href="https://doi.org/10.5209/rev_GERI.2015.v33.50972">DOI</a>, <a href="https://revistas.ucm.es/index.php/GERI/article/download/50972/47309">학술지 공개 PDF</a>. 두 문헌의 항해일수는 pp. 26, 36. 지도에는 논문의 비정 내용을 현대 지형 위에 다시 표시했다. <a href="#note-mederos" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-koneiczny">Michael L. Koneiczny (2017), “Sailing Through Greek with Hanno of Carthage,” <em>New England Classical Journal</em> 44(4), pp. 247–267. <a href="https://www.academia.edu/44511921/Sailing_Through_Greek_with_Hanno_of_Carthage">저자 공개본</a>. p. 255와 주 13에서 생루이 비정을 지지하며 Rhys Carpenter (1966), pp. 92–93을 인용한다. <a href="#note-koneiczny" aria-label="본문으로 돌아가기">↩</a></li>
 <li id="ref-hair">P. E. H. Hair (1987), “The Periplus of Hanno in the History and Historiography of Black Africa,” <em>History in Africa</em> 14, pp. 43–66. <a href="https://doi.org/10.2307/3171832">공개된 발췌·서지</a>. <a href="#note-hair" aria-label="본문으로 돌아가기">↩</a></li>
 <li id="ref-martinez">Marco Martinez, “Decolonizing the Ancient Mediterranean: Lessons from V century BCE Athens and Carthage.” <a href="https://www.researchgate.net/publication/392398568_Decolonizing_the_Ancient_Mediterranean_Lessons_from_V_century_BCE_Athens_and_Carthage">저자 공개본</a>, 특히 한노의 선박·인원에 관한 논의. 학술지 2024년 제2호 수록 자료이며 공개본은 2025년에 게시되었다. <a href="#note-martinez" aria-label="본문으로 돌아가기">↩</a></li>
-<li id="ref-skylax">Pseudo-Skylax, <em>Periplous</em> 112. <a href="https://www.philipharland.com/Blog/2022/06/mediterranean-peoples-pseudo-skylax-fourth-century-bce/">Philip A. Harland가 제공하는 번역</a>. ‘위(僞)’는 실제 저자가 스퀼락스가 아니라는 저자 귀속상의 구별이다. <a href="#note-skylax" aria-label="본문으로 돌아가기">↩</a></li>
-<li id="ref-mogador">Dirce Marzoli and Abdelaziz El Khayari (2018), “Mogador (Essaouira), Marokko. Ein phönizischer Außenposten an der marokkanischen Atlantikküste. Die Arbeiten der Jahre bis 2018,” <em>eForschungsberichte des DAI</em>, pp. 72–75. <a href="https://doi.org/10.34780/171k-f1qg">공개 발굴보고</a>. <a href="#note-mogador" aria-label="본문으로 돌아가기">↩</a></li>
-<li id="ref-lehmann">Jens Lehmann, Hans Christian Küchelmann, Frederik Juhl and Jörg Mutterlose (2025, online), “Fossil brachiopods from the Roman site on Mogador Island (Essaouira, Morocco): Implications for past exchange of products.” <a href="https://doi.org/10.1080/15564894.2025.2485939">DOI</a>, <a href="https://www.knochenarbeit.de/wp/wp-content/uploads/Lehmann-etal-2025-brachiopods-Mogador.pdf">저자 공개 PDF</a>, 특히 선행 발굴을 정리한 pp. 4–6. <a href="#note-lehmann" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-skylax">Pseudo-Skylax, <em>Periplous</em>. 뮐러판(1855) 그리스어 본문 <a href="https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0065.tlg001.1st1K-grc1:1/">제69절</a> 및 <a href="https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0065.tlg001.1st1K-grc1:3/">제111–112절</a>. <a href="https://www.philipharland.com/Blog/2022/06/mediterranean-peoples-pseudo-skylax-fourth-century-bce/">Philip A. Harland가 제공하는 번역</a>. ‘위(僞)’는 실제 저자가 스퀼락스가 아니라는 저자 귀속상의 구별이다. <a href="#note-skylax" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-mogador">Dirce Marzoli and Abdelaziz El Khayari (2018), “Mogador (Essaouira), Marokko. Ein phönizischer Außenposten an der marokkanischen Atlantikküste. Die Arbeiten der Jahre bis 2018,” <em>eForschungsberichte des DAI</em>, pp. 72–75. <a href="https://publications.dainst.org/journals/efb/article/view/2115">공개 발굴보고</a>. <a href="#note-mogador" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-lehmann">Jens Lehmann, Hans Christian Küchelmann, Frederik Juhl and Jörg Mutterlose (2025, online), “Fossil brachiopods from the Roman site on Mogador Island (Essaouira, Morocco): Implications for past exchange of products.” <a href="https://doi.org/10.1080/15564894.2025.2485939">DOI</a>, <a href="https://www.knochenarbeit.de/wp/wp-content/uploads/Lehmann-etal-2025-brachiopods-Mogador.pdf">저자 공개 PDF</a>, 특히 고지형과 선행 발굴을 정리한 pp. 2–5. <a href="#note-lehmann" aria-label="본문으로 돌아가기">↩</a></li>
 <li id="ref-pliny">Pliny the Elder, <em>Naturalis Historia</em> 5.8. <a href="https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/5%2A.html">라틴어 본문</a>, <a href="https://www.attalus.org/pliny/hn5a.html">영어 번역</a>. <a href="#note-pliny" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-mauro">Chiara Maria Mauro (2022), “The Periplus of Pseudo-Skylax and its Relationship with Earlier Nautical Knowledge,” <em>The Mariner’s Mirror</em> 108(1), pp. 6–30. <a href="https://doi.org/10.1080/00253359.2022.2009241">DOI</a>, <a href="https://www.ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/Mauro/Mauro2022a-Skylax.pdf">공개 PDF</a>. 특히 거리 단위(pp. 13–16)와 카르타고에서 기둥까지의 항해 조건(p. 26). <a href="#note-mauro" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-rufino">Rui Rufino et al. (1998), “Wintering Waders in Dakhla Bay, Western Sahara,” <em>Wader Study Group Bulletin</em> 87, pp. 26–29. <a href="https://digitalcommons.usf.edu/wsg_bulletin/vol87/iss1/9/">공개 논문</a>, 특히 다클라만의 수심·갯벌과 헤르네 주변 거머리말(pp. 26–27). <a href="#note-rufino" aria-label="본문으로 돌아가기">↩</a></li>
+<li id="ref-sadio">Mamadou Sadio et al. (2017), “Shoreline Changes on the Wave-Influenced Senegal River Delta, West Africa: The Roles of Natural Processes and Human Interventions,” <em>Water</em> 9(5), 357. <a href="https://www.mdpi.com/2073-4441/9/5/357">공개 논문</a>. <a href="#note-sadio" aria-label="본문으로 돌아가기">↩</a></li>
 </ol>

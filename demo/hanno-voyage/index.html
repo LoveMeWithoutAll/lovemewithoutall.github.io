@@ -20,7 +20,7 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
 </style>
 </head>
 <body><main>
-<p class="context"><a href="../../history/hanno-voyage/#section-한노의-항해기-전문" target="_top">『항해기』 전문과 해설</a></p>
+<p class="context"><a href="../../history/hanno-voyage/#한노의-항해기-전문" target="_top">『항해기』 전문과 해설</a></p>
 <div id="hanno-routes">
   <style>
     #hanno-routes { color:var(--foreground); display:grid; gap:calc(var(--font-size-base)*.75); }
@@ -42,10 +42,17 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     #hanno-routes .legend { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*.5) calc(var(--font-size-base)*1); }
     #hanno-routes .legend-item { display:inline-flex; gap:calc(var(--font-size-base)*.4); align-items:center; }
     #hanno-routes .swatch { display:inline-block; width:24px; border-top:3px dashed var(--viz-series-1); }
-    #hanno-routes .swatch.dot { width:9px;height:9px;border:0;background:currentColor;border-radius:50%; }
     #hanno-routes .coordinate { white-space:normal; }
     #hanno-routes .point-list { display:flex; flex-wrap:wrap; gap:calc(var(--font-size-base)*.35); margin-top:calc(var(--font-size-base)*.5); }
     #hanno-routes .detail { min-height:calc(var(--font-size-base)*2); }
+    #hanno-routes .cerne-comparison { padding:12px; border:1px solid var(--border); border-radius:5px; }
+    #hanno-routes .cerne-comparison h3 { margin:0; font-size:17px; }
+    #hanno-routes .cerne-comparison p { margin:8px 0; }
+    #hanno-routes .cerne-comparison input { display:block; width:min(100%, 380px); min-height:36px; margin:0; }
+    #hanno-routes .cerne-comparison table { width:100%; border-collapse:collapse; text-align:left; }
+    #hanno-routes .cerne-comparison th,
+    #hanno-routes .cerne-comparison td { padding:5px; border-bottom:1px solid var(--border); }
+    #hanno-routes .cerne-comparison td { white-space:nowrap; }
     #hanno-routes details > div { display:grid; gap:calc(var(--font-size-base)*.5); padding-top:calc(var(--font-size-base)*.5); }
     #hanno-routes a { color:inherit; text-underline-offset:.2em; }
   </style>
@@ -74,8 +81,23 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
   <div class="text-small"><strong>케르네 귀환과 재출발</strong> (제9–12절). 케르네에서 크레테스강과 호수를 탐사한 뒤, 둘째 강에서 케르네로 돌아왔습니다. 귀환 경로와 일수는 미상입니다. 남쪽으로 열이틀 항해한 여정은 케르네에서 다시 시작합니다.</div>
   <div class="map-stage"><svg class="map" role="img" aria-labelledby="hanno-title hanno-description"><title id="hanno-title">학설별 한노 항해로 지도</title><desc id="hanno-description">현대 지형 위의 추정 항로와 고대 지명 비정 후보. 모든 항로선은 추정이다.</desc></svg></div>
   <div id="hanno-legend" class="legend text-small"></div>
-  <div class="text-small text-muted">점선은 후보지를 잇는 추정 항로입니다. 카나리아제도설과 시에라리온설의 짧은 점선은 강 탐사 구간, 모로코 한정설의 옅은 점선은 추가 항해 가능 구간입니다. §는 본문 절 번호입니다.</div>
+  <div id="hanno-route-note" class="text-small text-muted">점선은 후보지를 잇는 추정 항로입니다. 카나리아제도설과 시에라리온설의 짧은 점선은 강 탐사 구간, 모로코 한정설의 옅은 점선은 추가 항해 가능 구간입니다. §는 본문 절 번호입니다.</div>
   <div id="hanno-detail" class="detail" aria-live="polite"></div>
+  <section id="hanno-cerne" class="cerne-comparison text-small" aria-labelledby="hanno-cerne-title" hidden>
+    <h3 id="hanno-cerne-title">케르네까지 얼마나 걸렸을까</h3>
+    <p>한노 제8절은 카르타고 → 기둥과 기둥 → 케르네의 뱃길이 비슷했다고 합니다. 위스퀼락스는 앞 구간을 7일 밤낮(제111절), 뒤 구간을 밤의 언급 없이 12일(제112절)로 적었습니다.</p>
+    <label for="hanno-cerne-hours">대서양 구간의 하루 운항시간</label>
+    <output id="hanno-cerne-hours-value" for="hanno-cerne-hours">12시간</output>
+    <input type="range" id="hanno-cerne-hours" min="8" max="24" value="12" step="1">
+    <table>
+      <thead>
+        <tr><th scope="col">구간</th><th scope="col">직선거리</th><th scope="col">항로선 길이</th><th scope="col">필요 평균 속도</th></tr>
+      </thead>
+      <tbody id="hanno-cerne-distances"></tbody>
+    </table>
+    <p class="text-muted">카르타고 → 기둥은 7일 밤낮을 168시간으로 계산합니다. 직선거리는 표식 사이에서, 항로선 길이는 바다 경유점을 따라 잽니다. 대서양 쪽 선은 후보지 앞바다에서 끝납니다.</p>
+    <p class="text-muted">위스퀼락스 제69절의 유럽 연안 합산 규칙(하루 500스타디온)과 1스타디온 157.5~185m를 적용하면 12일은 945~1,110km입니다. <a href="../../history/hanno-voyage/#section-케르네-비교" target="_top">계산 가정과 후보별 근거</a></p>
+  </section>
   <details>
     <summary>전체 지명과 연구 출처</summary>
     <div><div id="hanno-points" class="point-list"></div><div id="hanno-sources" class="text-small"></div></div>
@@ -100,7 +122,11 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
       med:{name:'Mederos Martín 2015, pp. 20–34, Fig. 1',url:'https://doi.org/10.5209/rev_GERI.2015.v33.50972'},
       schoff:{name:'Schoff 1913, The Geography of the Voyage of Hanno',url:'https://en.wikisource.org/wiki/The_Periplus_of_Hanno/Chapter_2'},
       cam:{name:'카메룬·비오코 비정: Mederos 2015, pp. 31–34의 학설 비교',url:'https://www.researchgate.net/publication/287390841_La_exploracion_del_litoral_atlantico_norteafricano_segun_el_periplo_de_Hannon_de_Cartago'},
-      carpenter:{name:'Carpenter 1966 비정 / Koneiczny 2017, pp. 248, 251',url:'https://www.academia.edu/44511921/Sailing_Through_Greek_with_Hanno_of_Carthage'}
+      carpenter:{name:'Carpenter 1966 비정 / Koneiczny 2017, p. 255, 주 13',url:'https://www.academia.edu/44511921/Sailing_Through_Greek_with_Hanno_of_Carthage'},
+      skylax:{name:'위스퀼락스 제111–112절 · 뮐러판 그리스어',url:'https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0065.tlg001.1st1K-grc1:3/'},
+      lehmann:{name:'Lehmann 외 2025 · 모가도르 발굴과 고지형',url:'https://www.knochenarbeit.de/wp/wp-content/uploads/Lehmann-etal-2025-brachiopods-Mogador.pdf'},
+      herneSurvey:{name:'Euzennat 1994, p. 567 · 헤르네 지명과 조사',url:'https://www.persee.fr/doc/crai_0065-0536_1994_num_138_2_15385?pageId=T1_567'},
+      sadio:{name:'Sadio 외 2017 · 세네갈강 하구 변화',url:'https://www.mdpi.com/2073-4441/9/5/357'}
     };
     const P=(id,lon,lat,ancient,modern,section,source,extra='',key=true)=>({id,coord:[lon,lat],ancient,modern,section,source,extra,key});
     const places={
@@ -149,6 +175,22 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     const toSenegal=[[-16.13,23.65],[-16.9,22.7],[-17.25,21.1],[-16.9,20.1],[-16.5,19.4],[-16.5,18.3],[-16.65,17.0],[-16.6,16.05]];
     const toSierra=[[-16.6,16.05],[-16.95,15.55],[-17.7,15.15],[-17.8,14.6],[-17.4,13.9],[-16.85,13.45],[-17.2,12.6],[-17.1,11.7],[-16.65,11.2],[-16.4,10.7],[-15.4,9.9],[-14.6,9.2],[-13.8,8.7],[-13.4,8.1],[-13.0,7.2],[-12.7,7.55]];
     const toCameroon=[[-12.7,7.55],[-12.2,6.8],[-11.3,6.1],[-10.2,5.3],[-9.5,4.2],[-8.0,4.0],[-6.3,4.4],[-4.2,4.95],[-2.8,4.45],[-1.5,4.65],[0.0,5.25],[2.5,5.85],[3.8,5.65],[5.1,4.2],[6.3,3.7],[7.7,3.5],[8.5,3.75],[8.9,3.95],[9.05,3.7],[8.95,3.4]];
+    const pillarsToHerne=morocco.concat(toDraa.slice(1),toHerne.slice(1));
+    const cerneCandidates={
+      mogador:{name:'모가도르',coords:morocco,source:'lehmann',description:'에사우이라만의 페니키아 교역 거점입니다. 기원전 700년 무렵 본토와 육계사주로 이어졌다는 지질 연구가 있어, 한노가 묘사한 섬과 비교할 때는 시기를 살펴야 합니다.'},
+      herne:{name:'헤르네',coords:pillarsToHerne,source:'herneSurvey',description:'다클라만 안쪽 섬으로, 두 뱃길의 길이가 세 후보 중 가장 비슷합니다. 1970년대 조사에서 고대 지중해계 흔적이 확인되지 않았으며, 근세 지도에서 지명이 왜가리섬에서 비롯되었다는 분석이 있습니다.'},
+      saintlouis:{name:'생루이',coords:pillarsToHerne.concat(toSenegal.slice(1)),source:'sadio',description:'세네갈강 하구의 섬과 수로를 교역·탐사의 배경으로 볼 수 있습니다. 근현대에도 바다로 나가는 하구가 이동했고, 페니키아·카르타고 교역 거점을 뒷받침하는 발굴 자료는 확인하지 못했습니다.'}
+    };
+    const distanceRows=[
+      {from:'carthage',to:'pillars',label:'카르타고 → 기둥',coords:common},
+      ...Object.entries(cerneCandidates).map(([to,candidate])=>({
+        from:'pillars',to,label:`기둥 → ${candidate.name}`,coords:candidate.coords
+      }))
+    ].map(row=>({
+      ...row,
+      directKm:d3.geoDistance(places[row.from].coord,places[row.to].coord)*6371,
+      pathKm:d3.geoLength({type:'LineString',coordinates:row.coords})*6371
+    }));
     const schemes={
       euz:{title:'모로코 한정설',sub:'Euzennat 1994 · 케르네=모가도르 / 수스·드라 방면은 가능성만 표시',color:1,keys:['carthage','pillars','loukkos','mogador','sous','draa'],paths:[{coords:common.concat(morocco.slice(1))},{coords:toDraa,optional:true}],bounds:[[-14,27],[13,40]],src:['euz'],focus:['mogador','sous','draa']},
       med:{title:'카나리아제도설',sub:'Mederos Martín 2015 · 모가도르에서 세부강 수계 탐사, 모가도르 귀환 뒤 카나리아제도 방면으로 항해',color:2,keys:['carthage','pillars','tangier','spartel','oum','mogador','sebou','beht','ghir','agadir','khnifiss','juby','teide','jandia','janubio'],paths:[{coords:common.concat(morocco.slice(1),[[-10.05,31.2],[-10.05,30.8],[-9.97,30.5],[-10.45,30.0],[-11.0,29.5],[-11.85,28.8],[-12.7,28.4],[-13.3,28.1],[-14.65,27.6],[-15.7,27.55],[-16.7,27.75],[-16.85,28.05],[-16.0,27.75],[-15.3,27.7],[-14.65,27.9],[-13.65,28.35],[-13.65,28.75],[-13.85,28.85]])},{coords:[[-9.95,31.6],[-9.8,32.5],[-8.5,33.5],[-7.7,33.9],[-6.85,34.28]],exploration:true}],bounds:[[-19,26],[13,40]],src:['med'],focus:['mogador','sebou','khnifiss','teide','jandia','janubio']},
@@ -158,11 +200,15 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
         {coords:toSierra.slice(1)}
       ],bounds:[[-23,5],[13,40]],src:['schoff'],focus:['herne','stjean','bijagos','kakoulima','sherbro']},
       cam:{title:'카메룬 도달설',sub:'장거리설의 대표 조합 · 카메룬산·비아프라만·비오코 / 중간 지명은 미배정',color:4,keys:['carthage','pillars','cameroon','biafra','bioko'],paths:[{coords:common.concat(morocco.slice(1),toDraa.slice(1),toHerne.slice(1),toSenegal.slice(1),toSierra.slice(1),toCameroon.slice(1))}],bounds:[[-23,0],[14,40]],src:['cam'],focus:['cameroon','bioko']},
-      cerne:{title:'케르네 세 후보',sub:'모가도르 · 다클라만의 헤르네 · 세네갈강 하구의 생루이 / 후보 비교만 표시',color:5,keys:['mogador','herne','saintlouis'],paths:[],bounds:[[-20,14],[-3,35]],src:['euz','schoff','carpenter'],focus:['mogador','herne','saintlouis']}
+      cerne:{title:'케르네 세 후보',sub:'모가도르 · 다클라만의 헤르네 · 세네갈강 하구의 생루이',color:5,keys:['carthage','pillars',...Object.keys(cerneCandidates)],paths:[common,morocco,toDraa,toHerne,toSenegal].map(coords=>({coords})),bounds:[[-19,14],[13,40]],src:['skylax','euz','schoff','carpenter','lehmann','herneSurvey','sadio']}
     };
     const countryLabels=[['모로코',-5.5,30.5],['서사하라',-12.3,24.5],['모리타니',-10,19.5],['세네갈',-14,15],['기니',-10.5,10.6],['시에라리온',-10.7,7.8],['코트디부아르',-5.5,7.8],['가나',-1.3,8.7],['나이지리아',7,9.3],['카메룬',12,6.3],['튀니지',9,33.1],['알제리',3,31.5],['스페인',-2.5,38.3],['대서양',-20,20],['카나리아제도',-16,29.6]];
     let selected='all',view='auto',activePoint=null;
     const ctl=root.querySelector('#hanno-theory'),viewCtl=root.querySelector('#hanno-view');
+    const cerneComparison=root.querySelector('#hanno-cerne');
+    const cerneHours=root.querySelector('#hanno-cerne-hours');
+    const routeNote=root.querySelector('#hanno-route-note');
+    const theoryNote=routeNote.textContent;
     const initial=new URLSearchParams(location.search);
     if(initial.get('theory')==='all'||schemes[initial.get('theory')])selected=initial.get('theory');
     if(['auto','world','north','south'].includes(initial.get('view')))view=initial.get('view');
@@ -173,12 +219,28 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function effective(id){return selected==='euz'&&id==='draa'?{...places[id],ancient:'추가 항해 가능 지점',section:'미배정',source:'euz',extra:'Euzennat가 배제하지 않은 남쪽 도달 가능 범위. 본문의 어느 지명에 대응한다고 확정하지 않았습니다.'}:places[id];}
     const ref=p=>p.section==='미배정'?'':`§${p.section} `;
+    const formatKm=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+    function renderCerneDistances(){
+      const hours=Number(cerneHours.value);
+      root.querySelector('#hanno-cerne-hours-value').value=`${hours}시간`;
+      root.querySelector('#hanno-cerne-distances').innerHTML=distanceRows.map(row=>{
+        const sailingHours=row.to==='pillars'?7*24:12*hours;
+        const knots=(row.pathKm/sailingHours/1.852).toFixed(1);
+        return `<tr><th scope="row">${esc(row.label)}</th><td>${formatKm.format(row.directKm)}km</td><td>${formatKm.format(row.pathKm)}km</td><td>${knots}노트</td></tr>`;
+      }).join('');
+    }
     function details(id){
       activePoint=id;const p=effective(id);const s=sources[p.source];
       const detail=root.querySelector('#hanno-detail');
       detail.innerHTML=`<span>${esc(ref(p))}${esc(p.ancient)} → ${esc(p.modern)}</span> <span class="text-small coordinate">(${Math.abs(p.coord[1]).toFixed(2)}°N, ${Math.abs(p.coord[0]).toFixed(2)}°${p.coord[0]<0?'W':'E'})</span><div class="text-small text-muted">${esc(p.extra)} <a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></div>`;
       if(p.section==='8'){
         detail.insertAdjacentHTML('beforeend','<div class="text-small text-muted">제8절은 케르네를 만 깊숙한 곳의 작은 섬으로 묘사합니다. 그리스어 전사본은 남쪽 이틀, 동쪽 하루, 섬 둘레 다섯 스타디온으로 되어 있습니다. 쇼프의 영역본에서는 남쪽 항해가 열이틀, 둘레가 열다섯 스타디온입니다. 카르타고와의 위치 관계는 항해 여정을 근거로 한 추정입니다. <a href="../../history/hanno-voyage/#section-8" target="_top">제8절 번역</a></div>');
+      }
+      const candidate=selected==='cerne'?cerneCandidates[id]:undefined;
+      if(candidate){
+        const evidence=sources[candidate.source];
+        const distance=distanceRows.find(row=>row.to===id);
+        detail.insertAdjacentHTML('beforeend',`<div class="text-small text-muted">기둥에서 직선 ${formatKm.format(distance.directKm)}km · 앞바다까지 항로선 ${formatKm.format(distance.pathKm)}km. ${esc(candidate.description)} <a href="${evidence.url}" target="_blank" rel="noopener">${esc(evidence.name)}</a></div>`);
       }
     }
     function persist(){
@@ -202,7 +264,7 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
       g.append(node('path',{d:path(d3.geoGraticule().step([5,5])()),class:'graticule'}));
       geo.features.forEach(f=>g.append(node('path',{d:path(f),class:'land'})));
       countryLabels.forEach(([name,lon,lat])=>{const q=proj([lon,lat]);if(visible(q,width,height))g.append(node('text',{x:q[0],y:q[1],class:'country-label text-small','text-anchor':'middle'},name));});
-      const keys=selected==='all'?['euz','med','schoff','cam']:selected==='cerne'?[]:[selected];
+      const keys=selected==='all'?['euz','med','schoff','cam']:[selected];
       const explorationLines=[];
       keys.forEach(k=>schemes[k].paths.forEach(r=>{
         const line=node('path',{d:path({type:'LineString',coordinates:r.coords}),class:`route${r.optional?' optional':''}${r.exploration?' exploration':''}`,stroke:color(schemes[k].color),opacity:selected==='all'?.8:1});
@@ -238,9 +300,11 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
       const tickStep=width<450?10:5;
       for(let lat=Math.ceil(bounds[0][1]/tickStep)*tickStep;lat<=bounds[1][1];lat+=tickStep){const q=proj([bounds[0][0],lat]);if(q[1]>30&&q[1]<height-30)svg.append(node('text',{x:2,y:q[1],class:'country-label text-small'},`${lat}°`));}
       const legend=root.querySelector('#hanno-legend');legend.replaceChildren();
-      const legendKeys=selected==='all'?['euz','med','schoff','cam']:selected==='cerne'?['cerne']:[selected];
-      legendKeys.forEach(k=>{const span=document.createElement('span');span.className='legend-item';span.innerHTML=`<i class="swatch ${k==='cerne'?'dot':''}" style="border-color:${color(schemes[k].color)};color:${color(schemes[k].color)}"></i>${esc(schemes[k].title)}`;legend.append(span);});
+      const legendKeys=selected==='all'?['euz','med','schoff','cam']:[selected];
+      legendKeys.forEach(k=>{const span=document.createElement('span');span.className='legend-item';span.innerHTML=`<i class="swatch" style="border-color:${color(schemes[k].color)}"></i>${k==='cerne'?'거리 계산에 쓴 연결선':esc(schemes[k].title)}`;legend.append(span);});
       root.querySelector('#hanno-caption').textContent=selected==='all'?'4계열 항로와 케르네의 생루이 후보 · 모든 선은 추정이며 학설의 신뢰순이 아닙니다.':schemes[selected].sub;
+      cerneComparison.hidden=selected!=='cerne';
+      routeNote.textContent=selected==='cerne'?'점선은 거리 비교를 위한 개략적인 연결선입니다. §는 한노 본문 절 번호입니다.':theoryNote;
       const buttons=root.querySelector('#hanno-points');buttons.replaceChildren();
       const list=selected==='all'?ids:schemes[selected].keys;
       list.forEach(id=>{const p=effective(id);const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=`${ref(p)}${p.ancient} · ${p.modern}`;b.addEventListener('click',()=>details(id));buttons.append(b);});
@@ -251,15 +315,16 @@ summary{cursor:pointer;min-height:36px;padding:4px 0}.context{margin:0 0 12px;co
     }
     ctl.addEventListener('change',()=>{selected=ctl.value;activePoint=null;render();persist();});
     viewCtl.addEventListener('change',()=>{view=viewCtl.value;render();persist();});
+    cerneHours.addEventListener('input',renderCerneDistances);
     let priorWidth=0;new ResizeObserver(()=>{if(Math.abs(root.clientWidth-priorWidth)>1){priorWidth=root.clientWidth;render();}}).observe(root);
     function notifyHeight(){if(parent!==window)parent.postMessage({type:'hanno-map-height',height:Math.ceil(document.body.getBoundingClientRect().height)},location.origin==='null'?'*':location.origin);}
     new ResizeObserver(notifyHeight).observe(document.body);
-    render();notifyHeight();
+    renderCerneDistances();render();notifyHeight();
   })();
   </script>
 </div>
 
-<noscript><img src="../../assets/images/hanno-routes.png" alt="한노의 네 계열 항로 가설 비교" style="max-width:100%;height:auto"><p>지도를 조작하려면 JavaScript가 필요합니다. 고대 지명의 후보와 연구 출처는 <a href="../../history/hanno-voyage/#section-한노의-항해기-전문" target="_top">게시글</a>에서도 읽을 수 있습니다.</p></noscript>
+<noscript><img src="../../assets/images/hanno-routes.png" alt="한노의 네 계열 항로 가설 비교" style="max-width:100%;height:auto"><p>지도를 조작하려면 JavaScript가 필요합니다. 고대 지명의 후보와 연구 출처는 <a href="../../history/hanno-voyage/#한노의-항해기-전문" target="_top">게시글</a>에서도 읽을 수 있습니다.</p></noscript>
 <details><summary>지도 데이터와 프로그램 라이선스</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">Hanno route comparison — third-party notices
 
 Map geometry: Natural Earth public-domain cartographic data, distributed via
