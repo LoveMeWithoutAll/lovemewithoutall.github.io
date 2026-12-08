@@ -1,0 +1,439 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "우티카 고환경 — 출전 기반 가설 도면 부록",
+    "source": "https://doi.org/10.1002/gea.21514",
+    "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+    "figure": "Figure 2, p.293; Figure 7, p.302",
+    "method": "그림 2 도면 프레임의 경위도 눈금으로 화면 좌표를 선형 보간. 독립 기준점 검증 또는 원 GIS 자료 없음. 그림 7은 별도 지리참조 미완료로 공간 기하 미생성.",
+    "pixel_frame": {
+      "left": 152.4,
+      "right": 907.4,
+      "top": 143,
+      "bottom": 752,
+      "west": 10.049380555555555,
+      "east": 10.07071111111111,
+      "north": 37.06019722222222,
+      "south": 37.04629722222222,
+      "screenshot_size": [
+        1068,
+        1408
+      ]
+    },
+    "precision_note": "좌표 소수점 5자리 표기는 반올림 형식이며 실제 정확도 아님. 화면상 수동 독취 오차와 역사적 불확실성 별개. RMSE 미산출. 현재 해안선은 이 국지 도면 범위 밖."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "utica-lezine-trace",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10.05044,
+            37.05492
+          ],
+          [
+            10.05123,
+            37.05504
+          ],
+          [
+            10.05197,
+            37.05531
+          ],
+          [
+            10.05287,
+            37.05563
+          ],
+          [
+            10.05383,
+            37.056
+          ],
+          [
+            10.0546,
+            37.05636
+          ],
+          [
+            10.05533,
+            37.05702
+          ],
+          [
+            10.05618,
+            37.05778
+          ],
+          [
+            10.05688,
+            37.05837
+          ],
+          [
+            10.05759,
+            37.05892
+          ],
+          [
+            10.05835,
+            37.05933
+          ],
+          [
+            10.05906,
+            37.0597
+          ],
+          [
+            10.05971,
+            37.05995
+          ],
+          [
+            10.06022,
+            37.06001
+          ],
+          [
+            10.06078,
+            37.05995
+          ],
+          [
+            10.06132,
+            37.05981
+          ],
+          [
+            10.06197,
+            37.05947
+          ],
+          [
+            10.06265,
+            37.05894
+          ],
+          [
+            10.06335,
+            37.0583
+          ],
+          [
+            10.06403,
+            37.05762
+          ],
+          [
+            10.06471,
+            37.05698
+          ],
+          [
+            10.06542,
+            37.05641
+          ]
+        ]
+      },
+      "properties": {
+        "name_ko": "Lézine의 구 해안선 가설 (도면 일부)",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "georeferenced_trace_hypothesis",
+        "interpretation": "그림 2의 점선 일부를 수동 추적. Delile 외의 새 해안선도 아니고 현지 측량선도 아님. 해안선의 시대·위치 불확실성 별도.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 2,
+        "page": 293,
+        "pixel_vertices": [
+          [
+            190,
+            374
+          ],
+          [
+            218,
+            369
+          ],
+          [
+            244,
+            357
+          ],
+          [
+            276,
+            343
+          ],
+          [
+            310,
+            327
+          ],
+          [
+            337,
+            311
+          ],
+          [
+            363,
+            282
+          ],
+          [
+            393,
+            249
+          ],
+          [
+            418,
+            223
+          ],
+          [
+            443,
+            199
+          ],
+          [
+            470,
+            181
+          ],
+          [
+            495,
+            165
+          ],
+          [
+            518,
+            154
+          ],
+          [
+            536,
+            151
+          ],
+          [
+            556,
+            154
+          ],
+          [
+            575,
+            160
+          ],
+          [
+            598,
+            175
+          ],
+          [
+            622,
+            198
+          ],
+          [
+            647,
+            226
+          ],
+          [
+            671,
+            256
+          ],
+          [
+            695,
+            284
+          ],
+          [
+            720,
+            309
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-utc1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.05662,
+          37.05785
+        ]
+      },
+      "properties": {
+        "name_ko": "UTC1",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "georeferenced_figure_point",
+        "interpretation": "연구의 시추 지점 도면 표지점; 항구 유적 위치가 아님.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 2,
+        "page": 293,
+        "pixel_position": [
+          408.5,
+          246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-utc2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.0569,
+          37.05758
+        ]
+      },
+      "properties": {
+        "name_ko": "UTC2",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "georeferenced_figure_point",
+        "interpretation": "연구의 시추 지점 도면 표지점; 항구 유적 위치가 아님.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 2,
+        "page": 293,
+        "pixel_position": [
+          418.7,
+          257.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-utc7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.05738,
+          37.05657
+        ]
+      },
+      "properties": {
+        "name_ko": "UTC7",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "georeferenced_figure_point",
+        "interpretation": "연구의 시추 지점 도면 표지점; 항구 유적 위치가 아님.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 2,
+        "page": 293,
+        "pixel_position": [
+          435.5,
+          302
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-utc8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.05003,
+          37.05586
+        ]
+      },
+      "properties": {
+        "name_ko": "UTC8",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "georeferenced_figure_point",
+        "interpretation": "연구의 시추 지점 도면 표지점; 항구 유적 위치가 아님.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 2,
+        "page": 293,
+        "pixel_position": [
+          175.5,
+          332.9
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-utc9",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.05376,
+          37.05402
+        ]
+      },
+      "properties": {
+        "name_ko": "UTC9",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "georeferenced_figure_point",
+        "interpretation": "연구의 시추 지점 도면 표지점; 항구 유적 위치가 아님.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 2,
+        "page": 293,
+        "pixel_position": [
+          307.5,
+          413.7
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-2015-harbour",
+      "geometry": null,
+      "properties": {
+        "name_ko": "Delile 외(2015) 북서쪽 항만 가설",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "hypothesis_no_asserted_geometry",
+        "interpretation": "북서쪽 해상 통로 가능성을 제안. 직접 확인된 항만 경계 없음. 그림 7은 독립 지리참조 검증 미완료.",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "figure": 7,
+        "page": 302
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-phase-a",
+      "geometry": null,
+      "properties": {
+        "name_ko": "그림 7 A 단계",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "phase_no_asserted_geometry",
+        "interpretation": "해수 유입 및 만 환경",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "period": "기원전 12–4세기",
+        "figure": 7,
+        "page": 302
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-phase-b",
+      "geometry": null,
+      "properties": {
+        "name_ko": "그림 7 B 단계",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "phase_no_asserted_geometry",
+        "interpretation": "동쪽에서 서쪽으로 퇴적 진행; 북서쪽 해상 통로 가설",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "period": "기원전 4세기–기원후 6세기",
+        "figure": 7,
+        "page": 302
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-phase-c",
+      "geometry": null,
+      "properties": {
+        "name_ko": "그림 7 C 단계",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "phase_no_asserted_geometry",
+        "interpretation": "북서쪽 습지·이탄 형성 및 해상 접근 상실",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "period": "기원후 6–10세기",
+        "figure": 7,
+        "page": 302
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "utica-phase-d",
+      "geometry": null,
+      "properties": {
+        "name_ko": "그림 7 D 단계",
+        "section": 134,
+        "classification": "H",
+        "geometry_status": "phase_no_asserted_geometry",
+        "interpretation": "퇴적 진행 및 평야 형성",
+        "source_doi": "https://doi.org/10.1002/gea.21514",
+        "source_pdf": "https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/NorthAfrica/Utica-Delile2015.pdf",
+        "period": "기원후 10–15세기",
+        "figure": 7,
+        "page": 302
+      }
+    }
+  ]
+}
