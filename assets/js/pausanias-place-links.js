@@ -40,7 +40,9 @@
 
   function mapLink(place, label = place.display) {
     const anchor = link(label, place.mapUrl);
-    anchor.title = `공개 지도와 지명 설명 · ${place.status}`;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    anchor.title = `공개 구글 내 지도에서 열기 (새 탭) · ${place.status}`;
     return anchor;
   }
 
@@ -124,7 +126,12 @@
     const byPassage = new Map();
     places.forEach((place, index) => {
       place.number = index + 1;
-      place.mapUrl = `${script.dataset.pinView}?${new URLSearchParams({ book, pin: place.number })}`;
+      const mapParams = new URLSearchParams({
+        mid: script.dataset.mapId,
+        ll: `${place.lat},${place.lon}`,
+        z: '15',
+      });
+      place.mapUrl = `https://www.google.com/maps/d/viewer?${mapParams}`;
       place.note = `pausanias-place-note-${book}-${place.number}`;
       place.display = duplicates.has(place.label) && place.official && place.official !== place.label ?
         `${place.label} · ${place.official}` : place.label;
