@@ -129,7 +129,7 @@
       const mapParams = new URLSearchParams({
         mid: script.dataset.mapId,
         ll: `${place.lat},${place.lon}`,
-        z: '15',
+        z: '21',
       });
       place.mapUrl = `https://www.google.com/maps/d/viewer?${mapParams}`;
       place.note = `pausanias-place-note-${book}-${place.number}`;
