@@ -20,6 +20,16 @@ toc_sticky: true
 
 대괄호 안의 숫자는 권·장·절을 나타낸다. […]는 전승 본문이 끊겼거나 독법을 확정하기 어려운 곳을 표시한다. 본문 안의 다른 대괄호는 문맥에 따른 보충이다.
 
+## 지명 지도
+{: .no_toc }
+
+지도에서 읽고 있는 권의 레이어를 켜고 장소를 누르면, 해당 절과 좌표 출처를 볼 수 있다. 위치가 알려지지 않은 곳과 한국어 표기를 더 대조해야 하는 곳도 지명 대조표에 실었다.
+
+[구글 내 지도에서 크게 보기](https://www.google.com/maps/d/viewer?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc&ll=38.05%2C23.35&z=7){: .btn .btn--primary }
+[지명 대조표 검색]({{ '/history/pausanias-description-of-greece/places/' | relative_url }}){: .btn }
+
+<iframe src="https://www.google.com/maps/d/embed?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc&amp;ll=38.05%2C23.35&amp;z=7" title="파우사니아스 그리스 여행기 전 10권 지명 지도" loading="lazy" height="560" style="display:block;width:100%;border:0;"></iframe>
+
 ## 목차
 {: .no_toc }
 
