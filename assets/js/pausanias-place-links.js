@@ -6,6 +6,14 @@
   const footnotes = new Map();
   const nameSuffix = '(?:인들|인|군|산|강|섬|만)?(?:에서부터|에서|에게서|에게|으로부터|으로|에는|이며|이고|이다|이자|에도|에서의|까지|부터|보다|과|와|의|에|은|는|을|를|이|가|나|도|로)?';
   const noteHash = /^#pausanias-place-note-(\d+)-(\d+)$/;
+  const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const overviewLink = article.querySelector('#pausanias-open-overview');
+  if (isAppleMobile && overviewLink) {
+    overviewLink.href = '#pausanias-map-overview';
+    overviewLink.textContent = '전체 지도 보기';
+    overviewLink.removeAttribute('target');
+  }
   let chapter;
   let passage;
 
@@ -39,7 +47,15 @@
   }
 
   function mapLink(place, label = place.display) {
-    const anchor = link(label, place.mapUrl);
+    const coordinates = `${place.lat},${place.lon}`;
+    if (isAppleMobile) {
+      const params = new URLSearchParams({ api: '1', query: coordinates });
+      const anchor = link(label, `https://www.google.com/maps/search/?${params}`);
+      anchor.title = `구글 지도에서 이 위치 열기 · ${place.status}`;
+      return anchor;
+    }
+    const params = new URLSearchParams({ mid: script.dataset.mapId, ll: coordinates, z: '19' });
+    const anchor = link(label, `https://www.google.com/maps/d/viewer?${params}`);
     anchor.target = '_blank';
     anchor.rel = 'noopener';
     anchor.title = `공개 구글 내 지도에서 열기 (새 탭) · ${place.status}`;
@@ -126,12 +142,6 @@
     const byPassage = new Map();
     places.forEach((place, index) => {
       place.number = index + 1;
-      const mapParams = new URLSearchParams({
-        mid: script.dataset.mapId,
-        ll: `${place.lat},${place.lon}`,
-        z: '19',
-      });
-      place.mapUrl = `https://www.google.com/maps/d/viewer?${mapParams}`;
       place.note = `pausanias-place-note-${book}-${place.number}`;
       place.display = duplicates.has(place.label) && place.official && place.official !== place.label ?
         `${place.label} · ${place.official}` : place.label;

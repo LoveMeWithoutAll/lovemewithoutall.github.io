@@ -51,14 +51,16 @@
       sources.hidden = false;
     }
 
+    const coordinates = `${place.lat},${place.lon}`;
     const params = new URLSearchParams({
       mid: root.dataset.mapId,
-      ll: `${place.lat},${place.lon}`,
+      ll: coordinates,
       z: place.status === '대표점' ? '11' : '15',
     });
     const map = find('frame');
     map.title = `${place.label} 위치 · 공개 구글 내 지도`;
-    find('open-map').href = `https://www.google.com/maps/d/viewer?${params}`;
+    const search = new URLSearchParams({ api: '1', query: coordinates });
+    find('open-map').href = `https://www.google.com/maps/search/?${search}`;
     find('view').hidden = false;
     map.src = `https://www.google.com/maps/d/embed?${params}`;
     find('loading').hidden = true;

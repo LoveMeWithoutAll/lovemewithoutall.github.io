@@ -27,11 +27,11 @@ classes: wide
       </div>
       <div class="pausanias-pin-map">
         <iframe id="pin-frame" title="공개 구글 내 지도"></iframe>
-        <a id="pin-open-map" href="https://www.google.com/maps/d/viewer?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc">공개 구글 내 지도에서 크게 보기</a>
+        <a id="pin-open-map" href="{{ '/history/pausanias-description-of-greece/#pausanias-map-overview' | relative_url }}">구글 지도에서 이 위치 열기</a>
       </div>
     </div>
   </div>
-  <noscript><p><a href="https://www.google.com/maps/d/viewer?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc">공개 구글 내 지도 열기</a></p></noscript>
+  <noscript><p><a href="{{ '/history/pausanias-description-of-greece/#pausanias-map-overview' | relative_url }}">전체 지도 보기</a></p></noscript>
 </section>
 
 <style>
@@ -60,4 +60,4 @@ classes: wide
     }
   }
 </style>
-<script src="{{ '/assets/js/pausanias-place-map.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/pausanias-place-map.js' | relative_url }}?v=2" defer></script>
