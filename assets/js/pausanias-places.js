@@ -43,9 +43,9 @@
       passages.append(element('summary', `${sections[0]} 외 ${sections.length - 1}절`));
     }
     sections.forEach((section, position) => {
-      const [volume, chapter] = section.split('.');
+      const [volume, chapter, paragraph] = section.split('.');
       if (position > 0) passages.append(' · ');
-      passages.append(link(section, `${index.dataset.post}#book-${volume}-chapter-${chapter}`));
+      passages.append(link(section, `${index.dataset.post}#book-${volume}-chapter-${chapter}-section-${paragraph}`));
     });
     context.append(passages);
     context.append(link('원문 주석', `https://periegesis.abm.uu.se/en/map_periegesis.php?b=${sections[0]}`));
