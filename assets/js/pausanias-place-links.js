@@ -39,9 +39,8 @@
   }
 
   function mapLink(place, label = place.display) {
-    const coordinates = encodeURIComponent(`${place.lat},${place.lon}`);
-    const anchor = link(label, `https://www.google.com/maps/search/?api=1&query=${coordinates}`);
-    anchor.title = `구글 지도 · ${place.status}`;
+    const anchor = link(label, place.mapUrl);
+    anchor.title = `공개 지도와 지명 설명 · ${place.status}`;
     return anchor;
   }
 
@@ -125,6 +124,7 @@
     const byPassage = new Map();
     places.forEach((place, index) => {
       place.number = index + 1;
+      place.mapUrl = `${script.dataset.pinView}?${new URLSearchParams({ book, pin: place.number })}`;
       place.note = `pausanias-place-note-${book}-${place.number}`;
       place.display = duplicates.has(place.label) && place.official && place.official !== place.label ?
         `${place.label} · ${place.official}` : place.label;
