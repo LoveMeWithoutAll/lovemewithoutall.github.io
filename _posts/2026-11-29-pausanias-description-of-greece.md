@@ -25,13 +25,13 @@ toc_sticky: true
 
 지도에서 읽고 있는 권의 레이어를 켜고 장소를 누르면, 해당 절과 좌표 출처를 볼 수 있다. 위치가 알려지지 않은 곳과 한국어 표기를 더 대조해야 하는 곳도 지명 대조표에 실었다.
 
-각 장의 ‘구글 지도 지명’을 펼치면 그 장에서 언급한 장소를 찾을 수 있다. 아이폰과 아이패드에서 지명을 누르면 장소 설명과 해당 위치의 ‘내 지도’가 열린다. ‘구글 지도에서 이 위치 열기’ 버튼으로 앱에서 위치를 확인할 수 있다. 지명 옆 번호는 해당 권 끝의 ‘지명 각주’로 이어진다.
+각 장의 ‘구글 지도 지명’을 펼치면 그 장에서 언급한 장소를 찾을 수 있다. 지명을 누르면 지도가 브라우저 새 탭에서 열린다. 아이폰과 아이패드에서는 새 탭에서 장소 설명을 읽고 ‘구글 지도에서 이 위치 열기’ 버튼으로 앱을 열 수 있다. 지명 옆 번호는 해당 권 끝의 ‘지명 각주’로 이어진다.
 
 [구글 내 지도에서 크게 보기](https://www.google.com/maps/d/viewer?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc&ll=38.05%2C23.35&z=7){: #pausanias-open-overview .btn .btn--primary target="_blank" rel="noopener" }
 [지명 대조표 검색]({{ '/history/pausanias-description-of-greece/places/' | relative_url }}){: .btn }
 
 <iframe id="pausanias-map-overview" src="https://www.google.com/maps/d/embed?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc&amp;ll=38.05%2C23.35&amp;z=7" title="파우사니아스 그리스 여행기 전 10권 지명 지도" loading="lazy" height="560" style="display:block;width:100%;border:0;"></iframe>
-<script src="{{ '/assets/js/pausanias-place-links.js' | relative_url }}?v=3" data-places="{{ '/assets/documents/pausanias-places/' | relative_url }}" data-pin-view="{{ '/history/pausanias-description-of-greece/map/' | relative_url }}" data-map-id="1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc" defer></script>
+<script src="{{ '/assets/js/pausanias-place-links.js' | relative_url }}?v=4" data-places="{{ '/assets/documents/pausanias-places/' | relative_url }}" data-pin-view="{{ '/history/pausanias-description-of-greece/map/' | relative_url }}" data-map-id="1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc" defer></script>
 
 ## 목차
 {: .no_toc }

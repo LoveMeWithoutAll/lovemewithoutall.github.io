@@ -47,16 +47,17 @@
   }
 
   function mapLink(place, label = place.display) {
+    const anchor = element('a', label);
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
     if (isAppleMobile) {
-      const anchor = link(label, place.detailUrl);
-      anchor.title = `지명 정보와 내 지도 보기 · ${place.status}`;
+      anchor.href = place.detailUrl;
+      anchor.title = `지명 정보와 내 지도 보기 (새 탭) · ${place.status}`;
       return anchor;
     }
     const coordinates = `${place.lat},${place.lon}`;
     const params = new URLSearchParams({ mid: script.dataset.mapId, ll: coordinates, z: '19' });
-    const anchor = link(label, `https://www.google.com/maps/d/viewer?${params}`);
-    anchor.target = '_blank';
-    anchor.rel = 'noopener';
+    anchor.href = `https://www.google.com/maps/d/viewer?${params}`;
     anchor.title = `공개 구글 내 지도에서 열기 (새 탭) · ${place.status}`;
     return anchor;
   }
