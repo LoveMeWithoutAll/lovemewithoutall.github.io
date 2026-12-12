@@ -25,10 +25,13 @@ toc_sticky: true
 
 지도에서 읽고 있는 권의 레이어를 켜고 장소를 누르면, 해당 절과 좌표 출처를 볼 수 있다. 위치가 알려지지 않은 곳과 한국어 표기를 더 대조해야 하는 곳도 지명 대조표에 실었다.
 
+각 장의 ‘구글 지도 지명’을 펼치면 그 장에서 언급한 장소를 지도에서 열 수 있다. 본문에도 표기와 위치가 연결된 지명에 링크를 달았다. 지명 옆 번호는 해당 권 끝의 ‘지명 각주’로 이어진다.
+
 [구글 내 지도에서 크게 보기](https://www.google.com/maps/d/viewer?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc&ll=38.05%2C23.35&z=7){: .btn .btn--primary }
 [지명 대조표 검색]({{ '/history/pausanias-description-of-greece/places/' | relative_url }}){: .btn }
 
 <iframe src="https://www.google.com/maps/d/embed?mid=1GSIMw2XYH48kqcCd6bEPgmvS9Wn-IXc&amp;ll=38.05%2C23.35&amp;z=7" title="파우사니아스 그리스 여행기 전 10권 지명 지도" loading="lazy" height="560" style="display:block;width:100%;border:0;"></iframe>
+<script src="{{ '/assets/js/pausanias-place-links.js' | relative_url }}" data-places="{{ '/assets/documents/pausanias-places/' | relative_url }}" defer></script>
 
 ## 목차
 {: .no_toc }
