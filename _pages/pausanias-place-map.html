@@ -19,15 +19,20 @@ classes: wide
         <p><strong id="pin-book"></strong> · <span id="pin-status"></span></p>
         <p id="pin-location" hidden></p>
         <p id="pin-description" hidden></p>
+        <div id="pin-excerpt" hidden>
+          <p><a id="pin-excerpt-link"></a></p>
+          <blockquote id="pin-excerpt-text"></blockquote>
+        </div>
         <details open>
           <summary id="pin-sections-title">등장하는 절</summary>
           <p id="pin-sections"></p>
         </details>
         <p id="pin-sources" hidden></p>
+        <p><a id="pin-open-map" class="btn" href="{{ '/history/pausanias-description-of-greece/#pausanias-map-overview' | relative_url }}">구글 지도에서 이 위치 열기</a></p>
       </div>
       <div class="pausanias-pin-map">
-        <iframe id="pin-frame" title="공개 구글 내 지도"></iframe>
-        <a id="pin-open-map" href="{{ '/history/pausanias-description-of-greece/#pausanias-map-overview' | relative_url }}">구글 지도에서 이 위치 열기</a>
+        <p>지도에서 핀을 누르면 ‘내 지도’에 저장된 정보를 볼 수 있다.</p>
+        <iframe id="pin-frame" title="공개 구글 내 지도" loading="lazy"></iframe>
       </div>
     </div>
   </div>
@@ -60,4 +65,4 @@ classes: wide
     }
   }
 </style>
-<script src="{{ '/assets/js/pausanias-place-map.js' | relative_url }}?v=2" defer></script>
+<script src="{{ '/assets/js/pausanias-place-map.js' | relative_url }}?v=3" defer></script>

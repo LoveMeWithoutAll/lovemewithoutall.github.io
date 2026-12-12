@@ -33,7 +33,15 @@
     find('status').textContent = [place.status, uncertainty].filter(Boolean).join(' · ');
     const locations = [...new Set([place.official, place.modern])].filter((text) => text && text !== place.label);
     setOptional('location', locations.join(' · '));
-    setOptional('description', place.note || place.excerpt?.[1] || '');
+    setOptional('description', place.note || '');
+    const [excerptSection, excerptText] = place.excerpt ?? [];
+    if (excerptSection && excerptText) {
+      const excerptLink = find('excerpt-link');
+      excerptLink.href = sectionUrl(excerptSection);
+      excerptLink.textContent = `본문 ${excerptSection}`;
+      find('excerpt-text').textContent = excerptText;
+      find('excerpt').hidden = false;
+    }
     find('back').href = `${root.dataset.post}#pausanias-place-note-${book}-${pin}`;
 
     const sectionLinks = find('sections');
@@ -45,9 +53,15 @@
     if (place.sections.length > 8) sectionLinks.parentElement.open = false;
 
     const sources = find('sources');
+    const firstSection = place.sections[0];
+    if (firstSection) {
+      const params = new URLSearchParams({ b: firstSection });
+      sources.append(link('원문 주석', `https://periegesis.abm.uu.se/en/map_periegesis.php?${params}`));
+      sources.hidden = false;
+    }
     for (const url of place.links) {
       if (!url.startsWith('https://')) continue;
-      sources.append(sources.hidden ? '자료 ' : ' · ', link(new URL(url).hostname.replace(/^www\./, ''), url));
+      sources.append(sources.hidden ? '' : ' · ', link(new URL(url).hostname.replace(/^www\./, ''), url));
       sources.hidden = false;
     }
 

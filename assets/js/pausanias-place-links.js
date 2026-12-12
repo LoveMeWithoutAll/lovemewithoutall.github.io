@@ -47,13 +47,12 @@
   }
 
   function mapLink(place, label = place.display) {
-    const coordinates = `${place.lat},${place.lon}`;
     if (isAppleMobile) {
-      const params = new URLSearchParams({ api: '1', query: coordinates });
-      const anchor = link(label, `https://www.google.com/maps/search/?${params}`);
-      anchor.title = `구글 지도에서 이 위치 열기 · ${place.status}`;
+      const anchor = link(label, place.detailUrl);
+      anchor.title = `지명 정보와 내 지도 보기 · ${place.status}`;
       return anchor;
     }
+    const coordinates = `${place.lat},${place.lon}`;
     const params = new URLSearchParams({ mid: script.dataset.mapId, ll: coordinates, z: '19' });
     const anchor = link(label, `https://www.google.com/maps/d/viewer?${params}`);
     anchor.target = '_blank';
@@ -142,6 +141,10 @@
     const byPassage = new Map();
     places.forEach((place, index) => {
       place.number = index + 1;
+      if (isAppleMobile) {
+        const params = new URLSearchParams({ book, pin: place.number });
+        place.detailUrl = `${script.dataset.pinView}?${params}`;
+      }
       place.note = `pausanias-place-note-${book}-${place.number}`;
       place.display = duplicates.has(place.label) && place.official && place.official !== place.label ?
         `${place.label} · ${place.official}` : place.label;
