@@ -10,13 +10,41 @@ classes: wide
   <a href="{{ '/history/pausanias-description-of-greece/#pausanias-map-overview' | relative_url }}">구글 내 지도</a> ·
   <a href="{{ '/assets/documents/pausanias-places.csv' | relative_url }}" download>전체 CSV</a>
 </p>
-<p>전 10권의 1,826개 항목을 한국어 이름이나 절 번호로 검색할 수 있다. 이 가운데 1,584개 항목에 좌표가 있다. 대표점은 도시·지역·해역 등의 위치를 한 점으로 나타낸다. ‘표기 후보’는 원문의 지명과 번역문을 자동으로 대조한 결과다. 번역문 표기가 연결되지 않은 곳은 자료에 실린 이름으로 검색할 수 있다.</p>
+<p>처음에는 제1권을 보여 준다. ‘전 10권’을 선택하면 한국어·영어·그리스어 지명이나 권·장·절로 모든 권을 검색할 수 있다. 같은 지명도 출전이나 비정 정보가 다르면 따로 표시한다.</p>
 
+<style>
+  #pausanias-places [hidden] { display: none; }
+  #pausanias-places .place-filters {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 0.75em;
+    align-items: end;
+  }
+  #pausanias-places :is(input, select, button) { min-height: 2.75rem; }
+  #pausanias-places summary { cursor: pointer; }
+  #pausanias-places td { vertical-align: top; overflow-wrap: anywhere; }
+  #pausanias-places td:nth-child(2) a { white-space: nowrap; }
+  #pausanias-places details[open] { line-height: 2; }
+  #place-pagination { text-align: center; }
+  #place-page { margin: 0 0.75em; }
+  @media (max-width: 40em) {
+    #pausanias-places .place-filters { grid-template-columns: 3fr 2fr; gap: 0 0.75em; }
+    #pausanias-places .place-filters label:last-child { grid-column: 1 / -1; }
+    #pausanias-places :is(input, select, table) { font-size: 1rem; }
+    #pausanias-places thead { position: absolute; clip-path: inset(50%); }
+    #pausanias-places :is(tbody, tr, td) { display: block; }
+    #pausanias-places tr { border-top: 1px solid #ccc; padding: 0.75em 0; }
+    #pausanias-places td { border: 0; padding: 0.2em 0; }
+    #pausanias-places td p { margin: 0.5em 0; }
+    #pausanias-places td a, #pausanias-places summary { line-height: 2; }
+  }
+</style>
 <div id="pausanias-places" data-base="{{ '/assets/documents/pausanias-places/' | relative_url }}" data-post="{{ '/history/pausanias-description-of-greece/' | relative_url }}">
-  <div style="display:flex;flex-wrap:wrap;gap:0.75em;align-items:end;">
-    <label>권
+  <div class="place-filters">
+    <label>검색 범위
       <select id="place-book">
-        <option value="1">제1권 아티카</option>
+        <option value="all">전 10권</option>
+        <option value="1" selected>제1권 아티카</option>
         <option value="2">제2권 코린티아</option>
         <option value="3">제3권 라코니아</option>
         <option value="4">제4권 메세니아</option>
@@ -28,9 +56,6 @@ classes: wide
         <option value="10">제10권 포키스</option>
       </select>
     </label>
-    <label>지명 또는 권·장·절
-      <input id="place-query" type="search" placeholder="수니온, Sounion, 1.1.1">
-    </label>
     <label>지도 표시
       <select id="place-state">
         <option value="">전체</option>
@@ -38,8 +63,12 @@ classes: wide
         <option value="unmapped">핀 없음</option>
       </select>
     </label>
+    <label>지명 또는 권·장·절
+      <input id="place-query" type="search" placeholder="수니온, Sounion, 1.1.1">
+    </label>
   </div>
   <p id="place-count" role="status" aria-live="polite">지명 자료를 불러오는 중</p>
+  <button type="button" id="place-retry" class="btn" hidden>다시 시도</button>
   <div style="overflow-x:auto;">
     <table aria-label="파우사니아스 지명과 위치">
       <thead><tr><th scope="col">지명</th><th scope="col">본문</th><th scope="col">위치와 근거</th></tr></thead>
@@ -54,7 +83,8 @@ classes: wide
   <noscript><p>검색에는 자바스크립트가 필요하다. <a href="{{ '/assets/documents/pausanias-places.csv' | relative_url }}">CSV에서 전체 항목을 열 수 있다.</a></p></noscript>
 </div>
 
-<p>원문 주석과 지명 사전을 절 번호로 연결했다. 원문 자료에 별도 항목으로 등록되지 않은 소규모 유적과 제단도 본문에 등장한다. 같은 장소가 여러 권에 나오면 각 권에서 찾을 수 있다.</p>
+<p>절 번호로 검색해도 각 지명이 등장하는 절을 선택한 범위 안에서 모두 보여 준다. 원문 주석은 첫 번째 절로 연결한다. 대표점은 도시·지역·해역 등의 위치를 한 점으로 나타낸다. ‘표기 후보’는 원문의 지명과 번역문을 자동으로 대조한 결과다. 번역문 표기가 연결되지 않은 곳은 자료에 실린 이름으로 검색할 수 있다.</p>
+<p>원문 자료에 별도 항목으로 등록되지 않은 소규모 유적과 제단도 본문에 등장한다.</p>
 <p>
   자료 <a href="https://periegesis.abm.uu.se/en/">Digital Periegesis</a>,
   <a href="https://topostext.org/TT-downloads">ToposText</a>,
@@ -63,4 +93,4 @@ classes: wide
   DARE에서 파생한 지리 데이터에는 같은 라이선스를 적용한다.
 </p>
 
-<script src="{{ '/assets/js/pausanias-places.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/pausanias-places.js' | relative_url }}?v=2" defer></script>

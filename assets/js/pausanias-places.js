@@ -4,13 +4,16 @@
   const query = index.querySelector('#place-query');
   const state = index.querySelector('#place-state');
   const count = index.querySelector('#place-count');
+  const retry = index.querySelector('#place-retry');
   const rows = index.querySelector('#place-rows');
   const pagination = index.querySelector('#place-pagination');
   const pageLabel = index.querySelector('#place-page');
   const previous = index.querySelector('#place-prev');
   const next = index.querySelector('#place-next');
   const cache = new Map();
+  const sectionOrder = new Intl.Collator('en', { numeric: true });
   const pageSize = 40;
+  const bookCount = 10;
   let page = 1;
   let load = 0;
 
@@ -26,7 +29,8 @@
     return anchor;
   };
 
-  function renderRow(place, sections) {
+  function renderRow(place) {
+    const { sections } = place;
     const row = document.createElement('tr');
     const name = row.insertCell();
     name.append(element('strong', place.label));
@@ -39,14 +43,26 @@
 
     const context = row.insertCell();
     const passages = document.createElement(sections.length > 4 ? 'details' : 'div');
-    if (sections.length > 4) {
-      passages.append(element('summary', `${sections[0]} 외 ${sections.length - 1}절`));
+    function appendLinks() {
+      sections.forEach((section, position) => {
+        const [volume, chapter, paragraph] = section.split('.');
+        if (position > 0) passages.append(' · ');
+        passages.append(link(section, `${index.dataset.post}#book-${volume}-chapter-${chapter}-section-${paragraph}`));
+      });
     }
-    sections.forEach((section, position) => {
-      const [volume, chapter, paragraph] = section.split('.');
-      if (position > 0) passages.append(' · ');
-      passages.append(link(section, `${index.dataset.post}#book-${volume}-chapter-${chapter}-section-${paragraph}`));
-    });
+    if (sections.length > 4) {
+      const volumes = [...new Set(sections.map(s => s.split('.')[0]))];
+      const scope = volumes.length === bookCount ? '전 10권' : `제${volumes.join('·')}권`;
+      const summary = volumes.length > 1
+        ? `${scope} · 총 ${sections.length}절`
+        : `${sections[0]} 외 ${sections.length - 1}절`;
+      passages.append(element('summary', summary));
+      passages.addEventListener('toggle', () => {
+        if (passages.open && passages.childElementCount === 1) appendLinks();
+      });
+    } else {
+      appendLinks();
+    }
     context.append(passages);
     context.append(link('원문 주석', `https://periegesis.abm.uu.se/en/map_periegesis.php?b=${sections[0]}`));
     if (place.excerpt) {
@@ -70,61 +86,153 @@
     return row;
   }
 
+  function sortedSections(sections) {
+    return [...new Set(sections)].sort(sectionOrder.compare);
+  }
+
+  function prepareBook(data, volume) {
+    if (!Array.isArray(data) || !data.length) throw new Error(`Empty book ${volume}`);
+    return data.map(place => {
+      const sections = place.sections.filter(s => s.startsWith(volume + '.'));
+      if (!sections.length) throw new Error(`Missing section in book ${volume}`);
+      return {
+        ...place,
+        sections: sortedSections(sections),
+        search: normalize([place.label, place.official, place.modern, ...place.forms].join(' '))
+      };
+    });
+  }
+
+  function loadBook(volume) {
+    if (!cache.has(volume)) {
+      const pending = fetch(`${index.dataset.base}book-${volume}.json`)
+        .then(response => {
+          if (!response.ok) throw new Error(response.statusText);
+          return response.json();
+        })
+        .then(data => prepareBook(data, volume))
+        .catch(error => {
+          cache.delete(volume);
+          throw error;
+        });
+      cache.set(volume, pending);
+    }
+    return cache.get(volume);
+  }
+
+  function combine(books) {
+    const groups = new Map();
+    // Only passage-specific fields may differ. Keep distinct sources and identifications.
+    for (const entries of books) {
+      for (const { sections, inlineSections, excerpt, search, ...identity } of entries) {
+        const key = JSON.stringify(Object.keys(identity).sort().map(field => [field, identity[field]]));
+        if (!groups.has(key)) groups.set(key, { ...identity, search, sections: [] });
+        const group = groups.get(key);
+        group.sections.push(...sections);
+        if (!group.excerpt && excerpt) group.excerpt = excerpt;
+      }
+    }
+    return Array.from(groups.values(), place => ({
+      ...place, sections: sortedSections(place.sections)
+    }));
+  }
+
+  let combined;
+  async function loadAll() {
+    const books = [];
+    for (let n = 1; n <= bookCount; n += 3) {
+      const batch = [];
+      for (let i = n; i < n + 3 && i <= bookCount; i++) batch.push(loadBook(String(i)));
+      books.push(...await Promise.all(batch));
+    }
+    return combine(books);
+  }
+
   async function render() {
     const request = ++load;
     const volume = book.value;
     const term = normalize(query.value);
     const coordinateFilter = state.value;
-    rows.replaceChildren();
+    let entries;
+    retry.hidden = true;
     pagination.hidden = true;
+    rows.replaceChildren();
     count.textContent = '지명 자료를 불러오는 중';
     try {
-      if (!cache.has(volume)) {
-        const response = await fetch(`${index.dataset.base}book-${volume}.json`);
-        if (!response.ok) throw new Error(response.statusText);
-        cache.set(volume, await response.json());
+      if (volume === 'all') {
+        if (!combined) combined = loadAll().catch(error => {
+          combined = undefined;
+          throw error;
+        });
+        entries = await combined;
+      } else {
+        entries = await loadBook(volume);
       }
     } catch {
-      if (request === load) count.textContent = '지명 자료를 불러오지 못했다. 위의 전체 CSV에서 확인할 수 있다.';
+      if (request === load) {
+        count.textContent = '지명 자료를 불러오지 못했다. 잠시 후 재시도하거나 전체 CSV를 이용할 수 있다.';
+        retry.hidden = false;
+      }
       return;
     }
     if (request !== load) return;
 
     const sectionQuery = /^\d+\.\d+(?:\.\d+)?$/.test(term);
-    const matches = [];
-    for (const place of cache.get(volume)) {
-      const mapped = place.lat !== '';
-      if (coordinateFilter && mapped !== (coordinateFilter === 'mapped')) continue;
-      const sections = place.sections.filter((section) => section.startsWith(`${volume}.`));
-      if (sectionQuery) {
-        if (!sections.some((section) => section === term || section.startsWith(`${term}.`))) continue;
-      } else if (term && !normalize([place.label, place.official, place.modern, ...place.forms].join(' ')).includes(term)) {
-        continue;
-      }
-      matches.push([place, sections]);
-    }
+    const matches = entries.filter(place => {
+      if (coordinateFilter && (place.lat !== '') !== (coordinateFilter === 'mapped')) return false;
+      if (sectionQuery) return place.sections.some(s => s === term || s.startsWith(term + '.'));
+      return place.search.includes(term);
+    });
     const pages = Math.ceil(matches.length / pageSize);
     count.textContent = matches.length ? `${matches.length}개 항목` : '검색 결과가 없다.';
     if (!matches.length) return;
     const start = (page - 1) * pageSize;
-    rows.replaceChildren(...matches.slice(start, start + pageSize).map(([place, sections]) => renderRow(place, sections)));
+    rows.replaceChildren(...matches.slice(start, start + pageSize).map(renderRow));
     pagination.hidden = pages <= 1;
     pageLabel.textContent = `${page} / ${pages}`;
     previous.disabled = page === 1;
     next.disabled = page === pages;
   }
 
-  for (const control of [book, state, query]) {
-    control.addEventListener(control === query ? 'input' : 'change', () => {
-      if (control === query) {
-        const section = /^(10|[1-9])\.\d+(?:\.\d+)?$/.exec(query.value.trim());
-        if (section) book.value = section[1];
-      }
-      page = 1;
+  let timer;
+  let composing = false;
+  function resetSearch() {
+    clearTimeout(timer);
+    ++load;
+    page = 1;
+    pagination.hidden = true;
+    retry.hidden = true;
+  }
+  function search() {
+    resetSearch();
+    const section = /^(10|[1-9])\.\d+(?:\.\d+)?$/.exec(query.value.trim());
+    if (section && book.value !== 'all') book.value = section[1];
+    timer = setTimeout(render, 120);
+  }
+  query.addEventListener('compositionstart', () => {
+    composing = true;
+    resetSearch();
+  });
+  query.addEventListener('compositionend', () => {
+    composing = false;
+    search();
+  });
+  query.addEventListener('input', event => {
+    if (!composing && !event.isComposing) search();
+  });
+  for (const control of [book, state]) {
+    control.addEventListener('change', () => {
+      resetSearch();
       render();
     });
   }
-  previous.addEventListener('click', () => { page -= 1; render(); });
-  next.addEventListener('click', () => { page += 1; render(); });
+  retry.addEventListener('click', render);
+  async function changePage(delta) {
+    page += delta;
+    await render();
+    count.scrollIntoView({ block: 'start' });
+  }
+  previous.addEventListener('click', () => changePage(-1));
+  next.addEventListener('click', () => changePage(1));
   render();
 })();
