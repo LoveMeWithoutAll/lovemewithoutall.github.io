@@ -14,7 +14,7 @@ toc_sticky: true
 
 파우사니아스 지음 · 전 10권 한국어 번역
 
-별도로 보관하거나 인쇄하려면 PDF(약 5.6MB)를 내려받으면 된다.
+별도로 보관하거나 인쇄하려면 PDF(약 3.4MB)를 내려받으면 된다.
 
 [PDF 전문 다운로드]({{ '/assets/documents/pausanias-description-of-greece-ko.pdf' | relative_url }}){: .btn .btn--primary download="pausanias-description-of-greece-ko.pdf" }
 
