@@ -1,4 +1,4 @@
-import { numberedPlaces } from './pausanias-place-pins.js';
+import { numberedPlaces } from './pausanias-place-pins.js?v=2';
 
 (() => {
   const root = document.getElementById('pausanias-place-map');

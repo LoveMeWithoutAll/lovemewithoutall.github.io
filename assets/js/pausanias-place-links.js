@@ -1,4 +1,4 @@
-import { numberedPlaces } from './pausanias-place-pins.js';
+import { numberedPlaces } from './pausanias-place-pins.js?v=2';
 
 (() => {
   const script = document.getElementById('pausanias-place-links');
@@ -52,7 +52,7 @@ import { numberedPlaces } from './pausanias-place-pins.js';
     const anchor = element('a', label);
     anchor.target = '_blank';
     anchor.rel = 'noopener';
-    if (isAppleMobile || place.annotation) {
+    if (isAppleMobile || place.annotation || (place.status === '추정' && place.note)) {
       const params = new URLSearchParams({ book: place.book, pin: place.number });
       anchor.href = `${script.dataset.pinView}?${params}`;
       anchor.title = `${place.display} · ${place.status} · 지명 정보와 내 지도 보기 (새 탭)`;
@@ -61,13 +61,13 @@ import { numberedPlaces } from './pausanias-place-pins.js';
     const coordinates = `${place.lat},${place.lon}`;
     const params = new URLSearchParams({ mid: script.dataset.mapId, ll: coordinates, z: '19' });
     anchor.href = `https://www.google.com/maps/d/viewer?${params}`;
-    anchor.title = `공개 구글 내 지도에서 열기 (새 탭) · ${place.status}`;
+    anchor.title = `${place.display} · ${place.status} · 공개 구글 내 지도에서 열기 (새 탭)`;
     return anchor;
   }
 
   function noteReference(place) {
     const sup = element('sup');
-    const reference = link(`[${place.number}]`, '#' + place.note);
+    const reference = link(`[${place.number}]`, '#' + place.noteId);
     reference.setAttribute('role', 'doc-noteref');
     reference.setAttribute('aria-label', `지명 각주 ${place.number}`);
     sup.append(reference);
@@ -101,17 +101,24 @@ import { numberedPlaces } from './pausanias-place-pins.js';
   }
 
   function wrapPlaces(blocks, places) {
-    const forms = new Map(places.map((place) => [place.label, place]));
+    const remaining = new Set(places);
     // 동명 지명은 번역자가 지정한 대상을 먼저 연결하고 원래 주석 링크는 권말에 둔다.
     for (const block of blocks) {
       for (const mention of block.querySelectorAll('a[data-place]')) {
-        const place = forms.get(mention.dataset.place);
+        const place = places.find(candidate => candidate.label === mention.dataset.place);
         if (!place) continue;
         place.annotation = mention.hash;
         mention.replaceWith(mapLink(place, mention.textContent), noteReference(place));
-        forms.delete(place.label);
+        remaining.delete(place);
       }
     }
+    // 같은 표기로 여러 장소가 남으면 임의로 마지막 장소를 택하지 않는다.
+    const forms = new Map();
+    for (const place of remaining) {
+      const name = place.inlineName || place.label;
+      forms.set(name, forms.has(name) ? null : place);
+    }
+    for (const [name, place] of forms) if (!place) forms.delete(name);
     if (!forms.size) return;
     const names = [...forms.keys()].sort((a, b) => b.length - a.length);
     const alternatives = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
@@ -156,7 +163,7 @@ import { numberedPlaces } from './pausanias-place-pins.js';
     const byPassage = new Map();
     places.forEach((place) => {
       place.book = book;
-      place.note = `pausanias-place-note-${book}-${place.number}`;
+      place.noteId = `pausanias-place-note-${book}-${place.number}`;
       place.display = duplicates.has(place.label) && place.official && place.official !== place.label ?
         `${place.label} · ${place.official}` : place.label;
       place.chapters = [...new Set(place.sections.map((section) => section.split('.').slice(0, 2).join('.')))];
@@ -190,9 +197,10 @@ import { numberedPlaces } from './pausanias-place-pins.js';
       const list = element('ol');
       for (const place of places) {
         const item = mapEntry(place);
-        item.id = place.note;
+        item.id = place.noteId;
         item.value = place.number;
         if (place.modern) item.append(` · ${place.modern}`);
+        if (place.note) item.append(' · ', place.note);
         if (place.annotation) item.append(' · ', link('상세 주석', place.annotation));
         const back = element('small');
         back.append(' · 본문 ');

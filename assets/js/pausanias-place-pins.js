@@ -3,7 +3,8 @@
 export function numberedPlaces(book, places) {
   let number = 0;
   return places.filter((place) => place.lat !== '').map((place) => {
-    number += 1;
+    // 절 연결이 사라진 핀의 번호는 새 장소에 재사용하지 않는다.
+    number = place.pin ?? number + 1;
     if (Number(book) === 5 && number === 90) number += 1;
     return { ...place, number };
   });

@@ -1,4 +1,4 @@
-"""지명 자료를 내보낸 뒤 실행한다. python3 _scripts/pausanias_eridanos.py
+"""에리다노스강 전용 교정. 전체 지명 교정은 python3 _scripts/pausanias_places.py 로 실행한다.
 
 기존 CSV와 권별 JSON의 다른 항목과 순서를 유지한다. 본문에서 직접 지정한
 동명 하천의 연결을 사용하므로 자동 표기 대조와 발췌 생성 뒤에 적용한다.

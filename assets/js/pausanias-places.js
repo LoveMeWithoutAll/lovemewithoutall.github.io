@@ -124,7 +124,7 @@
     const groups = new Map();
     // Only passage-specific fields may differ. Keep distinct sources and identifications.
     for (const entries of books) {
-      for (const { sections, inlineSections, excerpt, search, ...identity } of entries) {
+      for (const { sections, inlineSections, pin, excerpt, search, ...identity } of entries) {
         const key = JSON.stringify(Object.keys(identity).sort().map(field => [field, identity[field]]));
         if (!groups.has(key)) groups.set(key, { ...identity, search, sections: [] });
         const group = groups.get(key);

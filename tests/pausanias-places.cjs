@@ -106,7 +106,8 @@ async function search(term) {
   }
   const sections = links(details).map(link => link.textContent);
   const expected = data.filter(p => p.official === 'Athens (Attica)').flatMap(p => p.sections);
-  assert.equal(sections.length, 459);
+  assert.equal(sections.length, 458);
+  assert.ok(!sections.includes('9.24.2'));
   assert.equal(new Set(sections.map(s => s.split('.')[0])).size, 10);
   assert.deepEqual(sections, [...new Set(expected)].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })));
   for (const link of links(details)) {
@@ -132,20 +133,44 @@ async function search(term) {
   assert.deepEqual(rows().map(row => row.children[2].children[0].textContent).sort(), ['검토 필요', '위치 미상']);
   assert.deepEqual(rows().map(row => links(row.children[2])[0].textContent).sort(), ['pleiades.stoa.org', 'topostext.org']);
 
+  for (const [term, names] of [
+    ['메세네', ['메세네(메세니아)', '메세네(시켈리아)·잔클레']],
+    ['에리다노스강', ['에리다노스강(아테네)', '에리다노스강(켈트 지방)']],
+    ['케피소스강', ['케피소스강(아테네)', '케피소스강(엘레우시스)', '케피소스강(보이오티아·포키스)', '케피소스강(아르고스)']],
+    ['아켈로오스강', ['아켈로오스강(아이톨리아)', '아켈로오스강(리카이온산)', '아켈로오스강(시필로스산)']]
+  ]) {
+    await search(term);
+    assert.deepEqual(rows().map(name).sort(), names.sort());
+  }
+  const pins = fs.readFileSync('assets/js/pausanias-place-pins.js', 'utf8');
+  const { numberedPlaces } = await import('data:text/javascript,' + encodeURIComponent(pins));
+  const byPin = books.map((entries, i) => {
+    const numbered = numberedPlaces(i + 1, entries);
+    const index = new Map(numbered.map(p => [p.number, p]));
+    assert.equal(index.size, numbered.length);
+    return index;
+  });
+  assert.equal(byPin[4].get(222).label, '이다산(크레타)');
+  assert.equal(byPin[5].get(143).label, '메세네(시켈리아)·잔클레');
+  assert.equal(byPin[6].get(51).label, '오르코메노스(보이오티아)');
+  assert.equal(byPin[0].get(442).label, '케피소스강(엘레우시스)');
+  assert.equal(byPin[0].has(441), false);
+  assert.equal(byPin[4].has(90), false);
+  assert.equal(byPin[7].get(420).label, '브리간테스족(브리타니아)');
   await search('없는지명-xyz');
   assert.equal(rows().length, 0);
   assert.equal(get('pagination').hidden, true);
   await search('');
-  assert.equal(count(), 1828);
+  assert.equal(count(), 1824);
   await get('next').click();
   assert.equal(get('page').textContent, '2 / 46');
-  for (const [value, n] of [['mapped', 1586], ['unmapped', 242], ['', 1828]]) {
+  for (const [value, n] of [['mapped', 1577], ['unmapped', 247], ['', 1824]]) {
     await select(state, value);
     assert.equal(count(), n);
     assert.match(get('page').textContent, /^1 \/ /);
   }
   for (let page = 2; page <= 46; page++) await get('next').click();
-  assert.equal(rows().length, 28);
+  assert.equal(rows().length, 24);
   assert.equal(get('next').disabled, true);
   await get('prev').click();
   assert.equal(get('page').textContent, '45 / 46');
