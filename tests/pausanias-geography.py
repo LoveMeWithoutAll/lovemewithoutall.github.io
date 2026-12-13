@@ -16,12 +16,12 @@ with (DOCS / "pausanias-places.csv").open(encoding="utf-8-sig", newline="") as f
 assert len({row["자료 ID"] for row in rows}) == len(rows)
 
 
-def reference(name, lat, lon, section):
+def reference(name, lat, lon, section, status):
     assert section in body, section
     assert (lat == "") == (lon == "")
     if lat != "":
         assert -90 <= float(lat) <= 90 and -180 <= float(lon) <= 180
-    return name, float(lat or 0), float(lon or 0), section
+    return name, float(lat or 0), float(lon or 0), section, status if lat != "" else None
 
 
 source = Counter()
@@ -31,7 +31,9 @@ for row in rows:
     if row["한국어 대조 절"]:
         assert set(row["한국어 대조 절"].split(", ")) <= set(sections)
     for section in sections:
-        source[reference(row["지명 사전 이름"], row["위도"], row["경도"], section)] += 1
+        # 제4권의 삭제 독법은 다른 권의 오르코메노스보다 비정이 불확실하다.
+        status = "추정" if (row["자료 ID"], section) == ("tt:377223POrc", "4.27.9") else row["지도 상태"]
+        source[reference(row["지명 사전 이름"], row["위도"], row["경도"], section, status)] += 1
 
 published = Counter()
 inline = Counter()
@@ -47,7 +49,7 @@ for book in range(1, 11):
             assert place["excerpt"][0] in sections
         for s in sections:
             assert s.startswith(f"{book}.")
-            published[reference(place["official"], place["lat"], place["lon"], s)] += 1
+            published[reference(place["official"], place["lat"], place["lon"], s, place["status"])] += 1
         for s in place.get("inlineSections", []):
             assert place["lat"] != ""
             inline[s, place["label"]] += 1

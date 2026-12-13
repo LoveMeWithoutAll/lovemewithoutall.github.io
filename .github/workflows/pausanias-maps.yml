@@ -1,0 +1,44 @@
+name: Pausanias map checks
+
+on:
+  push:
+    paths: &map_files
+      - '_scripts/pausanias*'
+      - 'tests/pausanias*'
+      - 'assets/documents/pausanias-places.csv'
+      - 'assets/documents/pausanias-places/*.json'
+      - 'assets/js/pausanias-*.js'
+      - '_pages/pausanias-*.html'
+      - '_posts/2026-11-29-pausanias-description-of-greece.md'
+      - '.github/workflows/pausanias-maps.yml'
+  pull_request:
+    paths: *map_files
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 지명 교정 및 내 지도 파일 재생성
+        run: |
+          python3 _scripts/pausanias_places.py --map-dir "$RUNNER_TEMP/pausanias"
+          git diff --exit-code -- assets/documents/pausanias-places.csv assets/documents/pausanias-places
+      - name: 지명 연결과 핀 색상 검사
+        run: |
+          python3 tests/pausanias-geography.py
+          python3 tests/pausanias-mymaps.py
+          node --check _scripts/pausanias_map_repair.js
+          node tests/pausanias-places.cjs
+      - name: 공개 지도 대조 (수동 실행)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          pip install playwright==1.66.0
+          python3 -m playwright install --with-deps --only-shell chromium
+          python3 _scripts/pausanias_map_check.py

@@ -1,9 +1,13 @@
 """CSV·권별 JSON을 내보낸 뒤 python3 _scripts/pausanias_places.py 실행.
 
+--map-dir 경로를 지정하면 교정 결과로 내 지도 파일도 생성한다.
+공개 지도 갱신과 색상 검증은 _scripts/pausanias-mymaps.md 참조.
+
 교정표의 키는 지명 사전의 자료 ID다. omit/add는 절과 지명의 관계를,
 noInline/inline은 본문에 붙일 링크를 교정한다. 동명어의 각 출현 위치는
 번역문에서 data-place로 지정한다. 기존 핀을 삭제해도 뒤의 번호는 유지한다.
 """
+import argparse
 import csv
 import io
 import json
@@ -11,10 +15,9 @@ import re
 from pathlib import Path
 
 from pausanias_eridanos import DOCS, POST, ROOT, update as update_eridanos
+from pausanias_mymaps import BLOG, PERIEGESIS, VOLUMES, export_maps, layer
 
 EDITS = Path(__file__).with_name("pausanias-place-edits.json")
-BLOG = "https://lovemewithoutall.github.io/history/pausanias-description-of-greece/"
-PERIEGESIS = "https://periegesis.abm.uu.se/en/map_periegesis.php?b="
 WORK = "https://topostext.org/work/213#"
 
 
@@ -123,7 +126,7 @@ def apply(place, row, edit, sections, text):
         place["excerpt"] = excerpt(sections[0], place["label"].split("(")[0], text[sections[0]])
 
 
-def update():
+def update(map_dir=None):
     update_eridanos()
     path = DOCS / "pausanias-places.csv"
     edits = json.loads(EDITS.read_text(encoding="utf-8"))
@@ -141,7 +144,8 @@ def update():
     writer.writerows(rows.values())
     outputs = {path: "\ufeff" + buf.getvalue()}
 
-    for book in range(1, 11):
+    layers = {}
+    for book, volume in enumerate(VOLUMES, 1):
         file = DOCS / f"pausanias-places/book-{book}.json"
         original = json.loads(file.read_text(encoding="utf-8"))
         needed = {key: [s for s in row["등장 절"].split(", ") if s.startswith(f"{book}.")]
@@ -180,7 +184,10 @@ def update():
         for place in result:
             if not place["sections"] or not set(place["sections"]) <= text.keys():
                 raise ValueError(place["label"])
+        layers[f"제{book}권 {volume}"] = layer(book, result)
         outputs[file] = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if map_dir:
+        export_maps(map_dir, layers)
     for file, data in outputs.items():
         if file.read_bytes() != data.encode():
             file.write_text(data, encoding="utf-8")
@@ -188,4 +195,6 @@ def update():
 
 
 if __name__ == "__main__":
-    update()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--map-dir", type=Path, help="권별 KML·설명 병합 CSV와 전권 KMZ 출력 경로")
+    update(parser.parse_args().map_dir)
