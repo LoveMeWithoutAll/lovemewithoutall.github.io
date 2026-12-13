@@ -1,3 +1,5 @@
+import { numberedPlaces } from './pausanias-place-pins.js';
+
 (() => {
   const root = document.getElementById('pausanias-place-map');
   const find = (name) => document.getElementById(`pin-${name}`);
@@ -88,7 +90,7 @@
     try {
       const response = await fetch(`${root.dataset.places}book-${book}.json`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const place = (await response.json()).filter((item) => item.lat !== '')[Number(pin) - 1];
+      const place = numberedPlaces(book, await response.json()).find((item) => item.number === Number(pin));
       if (!place) {
         find('loading').textContent = '이 주소에 해당하는 지명을 찾을 수 없습니다.';
         return;

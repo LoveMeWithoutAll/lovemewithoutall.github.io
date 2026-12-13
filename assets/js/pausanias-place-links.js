@@ -1,5 +1,7 @@
+import { numberedPlaces } from './pausanias-place-pins.js';
+
 (() => {
-  const script = document.currentScript;
+  const script = document.getElementById('pausanias-place-links');
   const article = script.closest('.page__content');
   const chapters = new Map();
   const passages = new Map();
@@ -50,9 +52,10 @@
     const anchor = element('a', label);
     anchor.target = '_blank';
     anchor.rel = 'noopener';
-    if (isAppleMobile) {
-      anchor.href = place.detailUrl;
-      anchor.title = `지명 정보와 내 지도 보기 (새 탭) · ${place.status}`;
+    if (isAppleMobile || place.annotation) {
+      const params = new URLSearchParams({ book: place.book, pin: place.number });
+      anchor.href = `${script.dataset.pinView}?${params}`;
+      anchor.title = `${place.display} · ${place.status} · 지명 정보와 내 지도 보기 (새 탭)`;
       return anchor;
     }
     const coordinates = `${place.lat},${place.lon}`;
@@ -99,6 +102,17 @@
 
   function wrapPlaces(blocks, places) {
     const forms = new Map(places.map((place) => [place.label, place]));
+    // 동명 지명은 번역자가 지정한 대상을 먼저 연결하고 원래 주석 링크는 권말에 둔다.
+    for (const block of blocks) {
+      for (const mention of block.querySelectorAll('a[data-place]')) {
+        const place = forms.get(mention.dataset.place);
+        if (!place) continue;
+        place.annotation = mention.hash;
+        mention.replaceWith(mapLink(place, mention.textContent), noteReference(place));
+        forms.delete(place.label);
+      }
+    }
+    if (!forms.size) return;
     const names = [...forms.keys()].sort((a, b) => b.length - a.length);
     const alternatives = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
     const pattern = new RegExp(`(?<![가-힣])(?:${alternatives})(?=${nameSuffix}(?:$|[^가-힣]))`, 'g');
@@ -131,7 +145,7 @@
   async function addBook(book) {
     const response = await fetch(`${script.dataset.places}book-${book}.json`);
     if (!response.ok) throw new Error(`제${book}권 지명 자료 HTTP ${response.status}`);
-    const places = (await response.json()).filter((place) => place.lat !== '');
+    const places = numberedPlaces(book, await response.json());
     const duplicates = new Set();
     const names = new Set();
     for (const place of places) {
@@ -140,12 +154,8 @@
     }
     const byChapter = new Map();
     const byPassage = new Map();
-    places.forEach((place, index) => {
-      place.number = index + 1;
-      if (isAppleMobile) {
-        const params = new URLSearchParams({ book, pin: place.number });
-        place.detailUrl = `${script.dataset.pinView}?${params}`;
-      }
+    places.forEach((place) => {
+      place.book = book;
       place.note = `pausanias-place-note-${book}-${place.number}`;
       place.display = duplicates.has(place.label) && place.official && place.official !== place.label ?
         `${place.label} · ${place.official}` : place.label;
@@ -181,7 +191,9 @@
       for (const place of places) {
         const item = mapEntry(place);
         item.id = place.note;
+        item.value = place.number;
         if (place.modern) item.append(` · ${place.modern}`);
+        if (place.annotation) item.append(' · ', link('상세 주석', place.annotation));
         const back = element('small');
         back.append(' · 본문 ');
         place.chapters.forEach((key, index) => {
