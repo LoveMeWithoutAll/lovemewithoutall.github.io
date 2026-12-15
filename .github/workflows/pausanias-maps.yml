@@ -31,6 +31,7 @@ jobs:
       - name: 지명 연결과 핀 색상 검사
         run: |
           python3 tests/pausanias-geography.py
+          python3 tests/pausanias-search.py
           python3 tests/pausanias-mymaps.py
           node --check _scripts/pausanias_map_repair.js
           node tests/pausanias-places.cjs

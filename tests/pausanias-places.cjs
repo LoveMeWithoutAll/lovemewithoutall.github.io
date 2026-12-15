@@ -39,7 +39,7 @@ vm.runInNewContext(fs.readFileSync('assets/js/pausanias-places.js', 'utf8'), {
   setTimeout(fn) { pendingInput = fn; return fn; },
   clearTimeout() { pendingInput = undefined; },
   fetch: async path => {
-    const n = Number(path.match(/book-(\d+)\.json$/)[1]);
+    const n = Number(path.match(/book-(\d+)\.json\?v=4$/)[1]);
     calls.push(n);
     if (n === 2) await slowBook;
     if (n === 3 && calls.filter(i => i === 3).length === 1) return { ok: false };
@@ -122,6 +122,43 @@ async function search(term) {
     assert.equal(count(), n, term);
     assert.equal(book.value, 'all');
   }
+  // Geographical name search must not treat ordinary tokens or indirect
+  // references as aliases. Includes Greek accentless and decomposed input.
+  for (const term of ['πόλεως', 'ΠΟΛΕΩΣ', 'πολεως', 'ἔνθα', 'ενθα', 'ΕΝΘΑ',
+    'σφίσιν', 'σφισιν', 'σφίσι', 'ἐνταῦθα', 'ἐνθάδʼ', "ἐνθάδ'",
+    'ἱερόν', 'ναός', 'πόλιν', 'αὐτοῦ', 'ταύτῃ', 'ὄρους',
+    'Περικλέους', 'Μιλησίοις πρὸ τῆς πόλεως', 'Ἀθηνᾶς']) {
+    await search(term);
+    assert.equal(rows().length, 0, term);
+    assert.equal(get('count').textContent, '검색 결과가 없다.', term);
+    assert.equal(get('pagination').hidden, true, term);
+  }
+  for (const [term, names] of [
+    ['Νικοπόλεως', ['니코폴리스']], ['ΝΙΚΟΠΟΛΕΩΣ', ['니코폴리스']],
+    ['ἀκροπόλεως', ['아테네 아크로폴리스']], ['Ἀκρόπολις', ['아테네 아크로폴리스']],
+    ['Ἀθήνας', ['아테네']], ['Ἀθῆναι', ['아테네']], ['ΑΘΗΝΑΙ', ['아테네']],
+    ['Αθηναίοις', ['아테네']], ['Ἀθηναίοις'.normalize('NFD'), ['아테네']],
+    ['Μεγάλης μέν γε πόλεως', ['메갈로폴리스']], ['Μεγάλης πόλεως', ['메갈로폴리스']],
+    ['Μιλησίοις', ['밀레토스']], ['Μίλητος', ['밀레토스']],
+    ['Ἐλαίᾳ', ['엘라이아']], ['Πεδίον', ['Pedion']],
+    ['Ἱέρᾳ', ['히에라']], ['Ἱερὰ', ['스파이리아']], ['ιερα', ['스파이리아', '히에라']],
+    ['Ἠριδανός', ['에리다노스강(아테네)', '에리다노스강(켈트 지방)']],
+    ['Κήπους', ['χωρίον']]
+  ]) {
+    await search(term);
+    assert.deepEqual(rows().map(name).sort(), names.sort(), term);
+    assert.equal(count(), names.length, term);
+  }
+  // Indirect records still exist and are reachable by their section.
+  await search('1.37.2');
+  assert.ok(rows().some(row => name(row) === 'ἐνθάδʼ'));
+  assert.ok(rows().some(row => name(row) === 'ἱερὸν'));
+  await select(book, '1');
+  await search('ἔνθα');
+  assert.equal(rows().length, 0);
+  await search('ἀκροπόλεως');
+  assert.deepEqual(rows().map(name), ['아테네 아크로폴리스']);
+  await select(book, 'all');
   await search('Orchomenos (Arkadia)');
   assert.equal(count(), 2);
   const uncertain = rows().find(row => row.children[2].children.some(s => typeof s === 'string' && s.includes('확정하기 어렵다')));

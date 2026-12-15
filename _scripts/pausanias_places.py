@@ -16,6 +16,7 @@ from pathlib import Path
 
 from pausanias_eridanos import DOCS, POST, ROOT, update as update_eridanos
 from pausanias_mymaps import BLOG, PERIEGESIS, VOLUMES, export_maps, layer
+from pausanias_search import AliasRules, SEARCH_FIELD
 
 EDITS = Path(__file__).with_name("pausanias-place-edits.json")
 WORK = "https://topostext.org/work/213#"
@@ -145,6 +146,7 @@ def update(map_dir=None):
     outputs = {path: "\ufeff" + buf.getvalue()}
 
     layers = {}
+    alias_rules = AliasRules()
     for book, volume in enumerate(VOLUMES, 1):
         file = DOCS / f"pausanias-places/book-{book}.json"
         original = json.loads(file.read_text(encoding="utf-8"))
@@ -184,8 +186,14 @@ def update(map_dir=None):
         for place in result:
             if not place["sections"] or not set(place["sections"]) <= text.keys():
                 raise ValueError(place["label"])
+            # Rebuild derived aliases after all geographical edits, even for unchanged rows.
+            # The previous pass may have appended pin after searchAliases.
+            # Keep the derived key last for byte-for-byte deterministic output.
+            place.pop(SEARCH_FIELD, None)
+            place[SEARCH_FIELD] = alias_rules.derive(place)
         layers[f"제{book}권 {volume}"] = layer(book, result)
         outputs[file] = json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n"
+    alias_rules.validate_overrides()
     if map_dir:
         export_maps(map_dir, layers)
     for file, data in outputs.items():

@@ -17,7 +17,24 @@
   let page = 1;
   let load = 0;
 
-  const normalize = (value) => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  // Keep in sync with _scripts/pausanias_search.py. Preserve supplied
+  // Greek diacritics for homographs; omitted marks remain optional.
+  const marked = value => value.trim().toLowerCase().normalize('NFD')
+    .replace(/ς/g, 'σ').replace(/\u0300/g, '\u0301')
+    .replace(/[’ʼ‘᾽]/gu, "'").replace(/\s+/gu, ' ');
+  const normalize = value => marked(value).replace(/\p{M}/gu, '').normalize('NFC');
+  const greekQuery = value => /\p{Script=Greek}/u.test(value);
+  const units = value => value.match(/\P{M}\p{M}*/gu) || [];
+  const compatibleMarks = (candidate, requested) => {
+    if (!/\p{M}/u.test(requested)) return true;
+    const left = units(candidate);
+    const right = units(requested);
+    return left.length === right.length && right.every((unit, i) =>
+      [...unit].slice(1).every(mark => left[i].includes(mark)));
+  };
+  const matchesName = (place, term, requested) => !term || (greekQuery(term)
+    ? place.search.some(alias => alias.folded === term && compatibleMarks(alias.marked, requested))
+    : place.search.some(alias => alias.folded.includes(term)));
   const element = (tag, text) => {
     const node = document.createElement(tag);
     node.textContent = text;
@@ -95,17 +112,21 @@
     return data.map(place => {
       const sections = place.sections.filter(s => s.startsWith(volume + '.'));
       if (!sections.length) throw new Error(`Missing section in book ${volume}`);
+      if (!Array.isArray(place.searchAliases) || place.searchAliases.some(s => typeof s !== 'string')) {
+        throw new Error(`Missing search aliases in book ${volume}`);
+      }
       return {
         ...place,
         sections: sortedSections(sections),
-        search: normalize([place.label, place.official, place.modern, ...place.forms].join(' '))
+        search: [...new Set(place.searchAliases.map(marked).filter(Boolean))]
+          .map(value => ({ marked: value, folded: normalize(value) }))
       };
     });
   }
 
   function loadBook(volume) {
     if (!cache.has(volume)) {
-      const pending = fetch(`${index.dataset.base}book-${volume}.json`)
+      const pending = fetch(`${index.dataset.base}book-${volume}.json?v=4`)
         .then(response => {
           if (!response.ok) throw new Error(response.statusText);
           return response.json();
@@ -124,11 +145,13 @@
     const groups = new Map();
     // Only passage-specific fields may differ. Keep distinct sources and identifications.
     for (const entries of books) {
-      for (const { sections, inlineSections, pin, excerpt, search, ...identity } of entries) {
+      for (const { sections, inlineSections, pin, excerpt, search, searchAliases, ...identity } of entries) {
         const key = JSON.stringify(Object.keys(identity).sort().map(field => [field, identity[field]]));
-        if (!groups.has(key)) groups.set(key, { ...identity, search, sections: [] });
+        if (!groups.has(key)) groups.set(key, { ...identity, search: [...search], sections: [] });
         const group = groups.get(key);
         group.sections.push(...sections);
+        group.search = Array.from(new Map([...group.search, ...search]
+          .map(alias => [alias.marked, alias])).values());
         if (!group.excerpt && excerpt) group.excerpt = excerpt;
       }
     }
@@ -152,6 +175,7 @@
     const request = ++load;
     const volume = book.value;
     const term = normalize(query.value);
+    const requested = marked(query.value);
     const coordinateFilter = state.value;
     let entries;
     retry.hidden = true;
@@ -181,7 +205,7 @@
     const matches = entries.filter(place => {
       if (coordinateFilter && (place.lat !== '') !== (coordinateFilter === 'mapped')) return false;
       if (sectionQuery) return place.sections.some(s => s === term || s.startsWith(term + '.'));
-      return place.search.includes(term);
+      return matchesName(place, term, requested);
     });
     const pages = Math.ceil(matches.length / pageSize);
     count.textContent = matches.length ? `${matches.length}개 항목` : '검색 결과가 없다.';
