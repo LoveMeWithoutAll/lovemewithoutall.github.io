@@ -8,7 +8,6 @@ excerpt: "In Cao Pi's ghost stories, a father's grief and wavering belief emerge
 header:
     teaser: "/assets/images/2026-12-19-lieyi-zhuan-cao-pi.jpg"
     image: "/assets/images/2026-12-19-lieyi-zhuan-cao-pi.jpg"
-    image_description: "Emperor Wen of Wei, Cao Pi, and attendants in a seventh-century painting from the Thirteen Emperors Scroll"
 categories:
 - History
 tags: [고대사, 중국, 문학, 조비, 열이전]
@@ -23,7 +22,5 @@ Records of ghosts and strange happenings existed before the *Lieyi Zhuan*. But n
 By this point, the ghost is no longer the strangest thing. Zhang Ji cannot fully accept death. If death is the end for a person, is his son’s existence over forever? And what of me, who am also destined to die? For a cool-headed politician and high official in the world of the living, death may have been something he had to accept but could not quite bring himself to accept. Especially when it came to the death of family. Once his composure gives way, Zhang Ji worries only about whether his dead son is suffering in the underworld and whether there is anything a father can do for him. So he tries to pull strings in the afterlife. Then he rejoices when things go well. What was it he wanted to believe?
 
 Zhang Ji’s story ends there. At this point, I find myself wondering why Cao Pi recorded it. A moment when cynicism gives way to doubt, then tips toward belief and conviction, must have held an irresistible human truth for a writer like Cao Pi. Zhang Ji’s tears do, too. His son’s death was a sorrow and a tragedy, yet it is a joy to know that the dead possess knowledge as well. Despair and hope remain tangled together. The contradiction is never resolved. In the end, Cao Pi borrows a ghost story to portray a human being who is shaken to the core. In this sense, the *Lieyi Zhuan* is more than a collection of uncanny tales. It is a book about how people endure the incomprehensible in ordinary life. Faced with what cannot be explained, people do not fall silent. Instead, they tell more stories, even ghost stories. They have to, if they are to endure. Such things should not simply be dismissed as tales that drift by and disappear. By recording how people face anxiety and bewilderment, Cao Pi turns his gaze toward places the emperor’s light cannot reach. In that darkness, people doubt and believe, grieve and rejoice. They remain in constant motion among contradictory feelings. Perhaps literature is precisely the work of looking at people as they are and recording them.
-
-Header image: Attributed to Yan Liben, Cao Pi from the *Thirteen Emperors Scroll*, 7th century. [Wikimedia Commons file page](https://commons.wikimedia.org/wiki/File:Cao_Pi_Tang.jpg) (public domain).
 
 20261219
