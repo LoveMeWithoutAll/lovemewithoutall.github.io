@@ -45,9 +45,11 @@ def excerpts():
             section = match[1]
         for name, label in MENTION.findall(line):
             text = MENTION.sub(r"\1", line)
-            if section != "1.19.5":
-                text = next(s for s in re.split(r"(?<=\.) ", text) if name in s)
-            result[label][section] = text
+            sentences = re.split(r"(?<=\.) ", text)
+            start = next(i for i, s in enumerate(sentences) if name in s)
+            # 1.19.5는 두 강을 비교한 다음 문장까지 싣는다.
+            end = start + (2 if section == "1.19.5" else 1)
+            result[label][section] = " ".join(sentences[start:end])
     for river in RIVERS.values():
         if list(result[river["label"]]) != river["sections"]:
             raise ValueError(f"본문의 지명 연결 확인 필요: {river['label']}")
