@@ -91,13 +91,30 @@ def passages():
     return dict(zip(parts[1::2], parts[2::2]))
 
 
-def excerpt(section, name, text):
+def plain(text):
     text = re.split(r"(?m)^##|^<div|^<a id=", text)[0]
     text = re.sub(r"\[[^\]]+\]\(https?://[^)]+\)", "", text)
     text = re.sub(r"\[([^]]+)\]\(#[^)]+\)(?:\{:[^}]+\})?", r"\1", text)
-    text = " ".join(text.replace("> ", "").split())
+    return " ".join(text.replace("> ", "").split())
+
+
+def excerpt(section, name, text):
+    text = plain(text)
     start = max(0, text.find(name) - 42)
     return [section, ("…" if start else "") + text[start:start+120] + ("…" if len(text) > start+120 else "")]
+
+
+def refresh_excerpt(place, text):
+    """번역문을 고쳐 맞지 않게 된 발췌문만 다시 뽑는다."""
+    if not place.get("excerpt"):
+        return
+    section, quote = place["excerpt"]
+    body = plain(text[section])
+    if quote.strip("…") in body:
+        return
+    names = [place["label"].split("(")[0], place.get("inlineName"), *place.get("forms", [])]
+    name = next((n for n in names if n and n in body), "")
+    place["excerpt"] = excerpt(section, name, text[section])
 
 
 def apply(place, row, edit, sections, text):
@@ -186,6 +203,7 @@ def update(map_dir=None):
         for place in result:
             if not place["sections"] or not set(place["sections"]) <= text.keys():
                 raise ValueError(place["label"])
+            refresh_excerpt(place, text)
             # Rebuild derived aliases after all geographical edits, even for unchanged rows.
             # The previous pass may have appended pin after searchAliases.
             # Keep the derived key last for byte-for-byte deterministic output.

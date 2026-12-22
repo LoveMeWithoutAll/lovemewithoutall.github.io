@@ -40,12 +40,15 @@ python _scripts/pausanias_places.py --map-dir "$work/before"
 ```sh
 python _scripts/pausanias_places.py --map-dir "$work/after"
 python tests/pausanias-geography.py
+python tests/pausanias-excerpts.py
 python tests/pausanias-mymaps.py
 node tests/pausanias-places.cjs
 git diff --stat -- assets/documents/pausanias-places.csv assets/documents/pausanias-places
 ```
 
 `--map-dir`을 생략하면 기존처럼 지명 자료만 교정한다. 지도 출력물은 저장소 밖에 보관한다.
+
+번역문을 고쳤을 때도 이 스크립트를 다시 실행한다. 권별 JSON의 발췌문 가운데 지금 본문과 맞지 않는 것만 다시 뽑으며, 맞는 발췌문은 그대로 둔다. 실행하지 않고 커밋하면 `pausanias-excerpts.py`와 GitHub Actions의 재생성 비교에서 실패한다.
 
 - `pausanias.kmz`는 권별 폴더와 개별 맞춤 아이콘 URL을 담은 전권 사본이다.
 - `book-N.kml`은 해당 권에 가져올 핀과 좌표, 설명, 아이콘을 담는다.
@@ -54,8 +57,9 @@ git diff --stat -- assets/documents/pausanias-places.csv assets/documents/pausan
 ## 3. 기존 공개 지도 갱신
 
 1. 설명만 바뀌었다면 해당 권의 **레이어 옵션 → 다시 가져오기 및 병합 → 일치하는 항목 병합**에서 `merge-N.csv`를 선택한다. 양쪽 키를 모두 `업로드 대조 제N권`으로 지정한다. 새 파일과 기존 레이어의 키가 일치하는지 확인한다. 이전의 ‘한국어 본문 (계속 n)’ 열이 남아 있으면 중복 링크도 확인한다.
-2. 좌표·핀 이름·구성이 바뀌었다면 해당 권의 `book-N.kml`을 적용한 뒤 같은 버전의 `merge-N.csv`로 설명을 병합한다. 한 권씩 저장을 확인한다. 교체 후 레이어 순서가 바뀌면 제1권부터 제10권까지 다시 정렬한다.
-3. **모든 항목 교체** 과정에서 Google이 맞춤 아이콘을 기본 파란 핀으로 바꾼 사례가 있다. 반대로 정상적인 맞춤 아이콘도 Google이 내보낸 KML에서는 모두 같은 빨간색으로 보일 수 있다. 색상은 공개 뷰어의 실제 PNG로 판정한다.
+2. 핀 이름 몇 개만 바뀌었다면 편집 화면에서 해당 핀의 **수정**을 열어 이름과 `업로드 대조 제N권` 값을 새 이름으로 함께 고친다. 레이어를 교체하지 않으므로 아이콘과 순서가 유지된다. 병합 키인 두 번째 값을 빠뜨리면 다음 병합에서 그 핀이 일치하지 않는다.
+3. 좌표·핀 구성이 바뀌었거나 바꿀 이름이 많다면 해당 권의 `book-N.kml`을 적용한 뒤 같은 버전의 `merge-N.csv`로 설명을 병합한다. 한 권씩 저장을 확인한다. 교체 후 레이어 순서가 바뀌면 제1권부터 제10권까지 다시 정렬한다.
+4. **모든 항목 교체** 과정에서 Google이 맞춤 아이콘을 기본 파란 핀으로 바꾼 사례가 있다. 반대로 정상적인 맞춤 아이콘도 Google이 내보낸 KML에서는 모두 같은 빨간색으로 보일 수 있다. 색상은 공개 뷰어의 실제 PNG로 판정한다.
 
 ## 4. 색상 복구가 필요한 경우
 
