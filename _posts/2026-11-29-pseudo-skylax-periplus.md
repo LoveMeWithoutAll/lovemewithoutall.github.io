@@ -18,7 +18,7 @@ ChatGPT를 사용해서 번역했다. 이 사료에 대한 국문 번역을 찾�
 
 『위스퀼락스 항해기』의 한국어 번역 전문을 싣는다. 본문은 유럽·아시아·리비아 순서로 이어지며, 1–114절과 부록을 모두 수록했다. 목차에서 원하는 지역이나 절로 이동할 수 있다.
 
-별도로 보관하거나 인쇄하려면 PDF(25쪽)를 내려받으면 된다.
+별도로 보관하거나 인쇄하려면 PDF(27쪽)를 내려받으면 된다.
 
 [PDF 전문 다운로드]({{ '/assets/documents/pseudo-skylax-periplus-ko.pdf' | relative_url }}){: .btn .btn--primary download="pseudo-skylax-periplus-ko.pdf" }
 
@@ -887,4 +887,4 @@ ChatGPT를 사용해서 번역했다. 이 사료에 대한 국문 번역을 찾�
 
 ---
 
-[PDF 전문 다운로드 · 25쪽]({{ '/assets/documents/pseudo-skylax-periplus-ko.pdf' | relative_url }}){: .btn .btn--primary download="pseudo-skylax-periplus-ko.pdf" }
+[PDF 전문 다운로드 · 27쪽]({{ '/assets/documents/pseudo-skylax-periplus-ko.pdf' | relative_url }}){: .btn .btn--primary download="pseudo-skylax-periplus-ko.pdf" }

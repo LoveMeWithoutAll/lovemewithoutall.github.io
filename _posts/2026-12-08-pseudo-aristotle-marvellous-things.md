@@ -17,7 +17,7 @@ toc_sticky: true
 
 이 책을 엮은 사람이 들은 이야기를 모두 곧이곧대로 믿은 것은 아니다. 이탈리아 남부에는 새 한 마리도 날아 넘지 못한다는 호수가 있었다. 그런데 저자는 그곳에 가 본 사람들이 호수에 백조가 숱하게 떠 있는 것을 보았다고 적었다. 오늘날 나폴리 서쪽의 아베르노호다. 이름조차 남지 않은 대서양의 섬과 지금도 찾아갈 수 있는 이 호수가 같은 책에 실려 있다. [제102절과 지명 주](#section-102)
 
-[지명 주석판 PDF 다운로드 · 37쪽]({{ '/assets/documents/pseudo-aristotle-marvellous-things-ko.pdf' | relative_url }}){: .btn .btn--primary download="pseudo-aristotle-marvellous-things-ko.pdf" }
+[지명 주석판 PDF 다운로드 · 36쪽]({{ '/assets/documents/pseudo-aristotle-marvellous-things-ko.pdf' | relative_url }}){: .btn .btn--primary download="pseudo-aristotle-marvellous-things-ko.pdf" }
 [고대 지명 지도 바로가기](#ancient-place-map){: .btn .btn--inverse }
 
 ## 어떤 책인가
